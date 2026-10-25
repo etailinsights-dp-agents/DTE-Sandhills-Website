@@ -1,0 +1,16 @@
+<section class="hero">
+<img class="hero__bg" src="{{ include.image }}" srcset="{{ include.image | replace: '.jpg', '-card.jpg' }} 800w, {{ include.image }} 1920w" sizes="100vw" alt="" fetchpriority="high">
+<div class="hero__in wrap">
+<div class="hero__text">
+<h1>{{ include.h1 }}</h1>
+<h2 class="hero__sub">{{ include.h2 }}</h2>
+<ul class="hero__claims">{% for c in site.claims %}<li>{{ c }}</li>{% endfor %}</ul>
+<a class="btn btn--light hero__phone" href="tel:{{ site.phone_tel }}">{{ site.phone_display }}</a>
+</div>
+<div class="hero__form">
+<p class="hero__form-title">Schedule Free Assessment</p>
+{% include lead-form.html %}
+</div>
+</div>
+<svg class="hero__wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C240 80 480 80 720 52S1200 0 1440 28V80H0Z" fill="#fff"/></svg>
+</section>
