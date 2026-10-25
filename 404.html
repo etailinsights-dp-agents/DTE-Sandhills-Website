@@ -1,0 +1,12 @@
+---
+layout: page
+title: "Page Not Found | Dog Training Elite of Sandhills"
+description: "The page you're looking for isn't here. Browse our dog training services in Pinehurst, Southern Pines and the Greater Sandhills."
+permalink: /404.html
+robots: noindex
+sitemap: false
+h1: Page Not Found
+---
+<p>The page you're looking for isn't here. Try one of our dog training services:</p>
+<ul>{% for s in site.data.services %}<li><a href="/{{ s.slug }}">{{ s.name }}</a></li>{% endfor %}</ul>
+<p><a class="btn" href="/">Back to Home</a></p>
