@@ -1,0 +1,26 @@
+---
+layout: page
+title: "Contact Dog Training Elite of Sandhills | Pinehurst, NC"
+description: "Reach out for in-home dog training inquiries. Learn more! Pinehurst, NC."
+permalink: /contact
+h1: Contact
+---
+<div class="contact-grid">
+<div>
+<h2>Send Us a Message</h2>
+<p>Please fill out this short form and we'll contact you shortly.</p>
+{% include lead-form.html id="contact-form" %}
+</div>
+<div>
+<h2>{{ site.business_name }}</h2>
+<address style="font-style:normal">{{ site.street }}<br>{{ site.locality }}, {{ site.region }} {{ site.postal_code }}</address>
+<p><a class="btn btn--small" href="{{ site.maps_url }}" target="_blank" rel="noopener">Get Directions</a></p>
+<p><strong>Main Phone:</strong> <a href="tel:{{ site.phone_tel }}">{{ site.phone_display }}</a>{% if site.phone_local_tel != site.phone_tel %}<br><strong>Local Phone:</strong> <a href="tel:{{ site.phone_local_tel }}">{{ site.phone_local_display }}</a>{% endif %}</p>
+<h3>Business Hours</h3>
+<p>{{ site.hours_display }}</p>
+<h3>Payment Methods</h3>
+<p>{% for x in site.payment_methods %}{{ x }}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+<h3>Serving Area</h3>
+<p>{% for t in site.service_area %}{{ t }}, NC{% unless forloop.last %}; {% endunless %}{% endfor %} and surrounding areas. <a href="/serving-area">See our serving area</a>.</p>
+</div>
+</div>

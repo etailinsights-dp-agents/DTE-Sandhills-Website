@@ -1,0 +1,87 @@
+title: Dog Training Elite of Sandhills
+description: In-home dog training for obedience and behavior issues across Pinehurst, Southern Pines and the Greater Sandhills region of North Carolina.
+url: "https://www.dogtrainingpinehurst.com"
+timezone: America/New_York
+markdown: kramdown
+permalink: /blog/:title
+plugins:
+  - jekyll-sitemap
+  - jekyll-feed
+feed:
+  path: feed.xml
+exclude:
+  - README.md
+  - tools
+# typ.html is the noindex thank-you page (Ads conversion target): keep it out of sitemap.xml.
+# Redirect pages and 404.html set sitemap: false in their own front matter.
+defaults:
+  - scope:
+      path: "typ.html"
+    values:
+      sitemap: false
+
+# ---------------------------------------------------------------------------------------------
+# Business identity. Single source for every page, the header, footer, JSON-LD and llms.txt.
+# Nothing below is repeated anywhere else in the repo; change it here and every page follows.
+# ---------------------------------------------------------------------------------------------
+business_name: Dog Training Elite of Sandhills
+# Main number shown on every page. This is the number the Hibu site shows today; Darren's own
+# DTE line is phone_local. Switch the two only on the day the Google Business Profile switches.
+phone_display: "(910) 225-4401"
+phone_tel: "+19102254401"
+phone_local_display: "(910) 338-2395"
+phone_local_tel: "+19103382395"
+street: "800 St Andrews Dr"
+locality: Pinehurst
+region: NC
+postal_code: "28374"
+latitude: "35.18311"
+longitude: "-79.46911"
+maps_url: "https://maps.google.com/maps?q=800+St+Andrews+Dr%2C+Pinehurst%2C+NC+28374%2C+US"
+hours_display: "Mon - Sun 7:30 am - 9:00 pm"
+opens: "07:30"
+closes: "21:00"
+founding_year: "1985"
+facebook_url: "https://facebook.com/861528933712153"
+instagram_url: "https://instagram.com/dogtrainingelitehq"
+# Hero H2 on service pages; the home hero and the header use header_region (Hibu wording, kept).
+region_line: "Southern Pines, Pinehurst & Greater Sandhills Region"
+header_region: "Pinehurst, Southern Pines & Greater Sandhills Region"
+claims:
+  - Lifetime Guarantee for the Lifetime of the Dog
+  - 100% Satisfaction From Customers
+  - Free In-Home Consultations
+# Footer, Serving Area page, Contact page and the Service JSON-LD all read this list.
+# "Spout Spring, VA" on the Hibu site corrected to Spout Springs, NC (Harnett County).
+service_area:
+  - Aberdeen
+  - Ashley Heights
+  - Cameron
+  - Carthage
+  - Fayetteville
+  - Pinehurst
+  - Raeford
+  - Sanford
+  - Southern Pines
+  - Spout Springs
+  - Spring Lake
+  - Taylortown
+  - Vass
+  - Whispering Pines
+  - White Hill
+payment_methods: [American Express, Cash, Check, Discover, MasterCard, Visa]
+
+# ---------------------------------------------------------------------------------------------
+# Launch settings. tools/check_launch.py fails while a required one is empty or false.
+# ---------------------------------------------------------------------------------------------
+# Required before launch
+staging: true            # noindex on every page while the site is reviewed at staging.dogtrainingpinehurst.com; false at cutover
+gtm_id: ""               # new GTM container (Darren's own, not Hibu's GTM-W487CGFD)
+pipedrive_form_url: ""   # Pipedrive web form embed URL; after-submit redirect: https://www.dogtrainingpinehurst.com/typ
+privacy_url: ""          # privacy policy page the footer and SMS consent link to
+phone_confirmed: false   # set true once Darren confirms which number the site shows at launch
+careers_form_url: ""     # careers: a separate Pipedrive form URL, or set careers_email instead
+careers_email: ""
+# Optional: features stay hidden while empty
+google_review_url: ""    # Google "write a review" link for the Reviews page
+video_url: ""            # e.g. /videos/intro.mp4 once the Hibu video file is in the repo

@@ -1,0 +1,69 @@
+---
+layout: base
+title: "In-Home | Dog Training Elite of Sandhills | Pinehurst, NC"
+description: "Expert in-home dog training for obedience & behavior issues. Learn more! Pinehurst, NC."
+h1: Dog Training Services
+---
+{% include hero.html h1=page.h1 h2=site.header_region image="/images/home-hero.jpg" %}
+<!-- Intro -->
+<section class="section">
+<div class="wrap intro">
+<div>
+<h2>Training That Brings Out Your Dog's Best</h2>
+<p>At Dog Training Elite of Sandhills, we're committed to helping you and your dog build a calm, confident, and lasting partnership. With over four decades of experience and a veteran-owned background, we've honed our skills to provide exceptional dog training services tailor-made to your pet's unique needs. Our Pavlovian approach turns commands into reflexes, ensuring long-lasting results that you'll appreciate for years to come.</p>
+<p>We understand that every dog is different, which is why we offer in-home training sessions designed to address your specific concerns. Whether you're dealing with a mischievous puppy or an older dog with ingrained habits, our expert trainers will create a customized plan to tackle any behavioral issues. We're so confident in our methods that we offer a lifetime guarantee for your dog. Plus, with our 100% customer satisfaction rate, you can trust that you're making the right choice for your beloved companion.</p>
+<p>Ready to start your dog's transformation? We proudly serve Southern Pines, Pinehurst, and the Greater Sandhills region. <a href="/contact">Contact us</a> today to schedule your free in-home visit, typically available within two weeks of your call.</p>
+</div>
+<div class="intro__img"><img src="/images/home-intro.jpg" alt="Three dogs lie on a path in a park, with trees and grass in the background." width="800" height="600" loading="lazy"></div>
+</div>
+</section>
+<!-- Why Choose Us -->
+<section class="section why">
+<div class="wrap">
+<h2 class="center">Why Choose Us</h2>
+<ul class="why__grid">
+<li><span class="why__icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 16.8 6.1 20l1.3-6.6L2.5 8.9l6.6-.8z"/></svg></span>Veteran-Owned With Over 40 Years of Experience</li>
+<li><span class="why__icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6.5" cy="9" r="2.1"/><circle cx="10" cy="5.2" r="2.1"/><circle cx="14" cy="5.2" r="2.1"/><circle cx="17.5" cy="9" r="2.1"/><path d="M12 10.5c-3 0-6.2 4.3-6.2 6.9 0 1.5 1.1 2.6 2.6 2.6 1.3 0 2.3-.8 3.6-.8s2.3.8 3.6.8c1.5 0 2.6-1.1 2.6-2.6 0-2.6-3.2-6.9-6.2-6.9z"/></svg></span>Pavlovian Trainers</li>
+<li><span class="why__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M8.5 12.5l2.5 2.5 4.5-5"/></svg></span>Tailor-Made Trainings for Each Dog</li>
+<li><span class="why__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>Free In-Home Visit Usually 2 Weeks From Time of Call</li>
+<li><span class="why__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>Custom Pricing Available</li>
+<li><span class="why__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8c1.7 0 2.5 1 2.5 2.5V9h5.2a2 2 0 0 1 2 2.3l-1.2 7a2 2 0 0 1-2 1.7H7"/></svg></span>100% Satisfaction From Customers</li>
+</ul>
+</div>
+</section>
+<!-- Services -->
+<section class="section">
+<div class="wrap">
+<h2 class="center">Our Dog Training Services</h2>
+<div class="cards">
+{% for s in site.data.services %}<div class="card">
+<img src="{{ s.image | replace: '.jpg', '-card.jpg' }}" alt="{{ s.image_alt }}" width="800" height="600" loading="lazy">
+<h3>{{ s.card_title }}</h3>
+<p>{{ s.blurb }}</p>
+<a class="btn" href="/{{ s.slug }}">Learn More</a>
+</div>
+{% endfor %}</div>
+</div>
+</section>
+<!-- Reviews -->
+<section class="band">
+<img class="band__bg" src="/images/reviews-bg.jpg" alt="" loading="lazy">
+<div class="wrap band__in">
+<h2>Here's what our satisfied customers are saying...</h2>
+<p>At <strong>Dog Training Elite of Sandhills</strong>, we take pride in providing exceptional dog training services to our customers. We would be grateful if you could share your thoughts about our business with others. Your feedback helps us improve and helps others make informed decisions. Please take a moment to <a href="/reviews">leave a review</a> of Dog Training Elite of Sandhills and let others know what you think.</p>
+{% if site.data.reviews.size > 0 %}<div class="quotes">
+{% for r in site.data.reviews limit:2 %}<blockquote class="quote"><span class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><p>"{{ r.quote }}"</p><cite>{{ r.name }}, Google review</cite></blockquote>
+{% endfor %}</div>
+{% endif %}</div>
+</section>
+<!-- Gallery -->
+{% if site.data.gallery.size > 0 %}<section class="section">
+<div class="wrap">
+<h2 class="center">Obedience Skills in Progress</h2>
+<div class="gallery">
+{% for g in site.data.gallery limit:4 %}<img src="{{ g.image }}" alt="{{ g.alt }}" width="400" height="400" loading="lazy">
+{% endfor %}</div>
+<p class="center" style="margin-top:1.5rem"><a class="btn" href="/gallery">View More Projects</a></p>
+</div>
+</section>
+{% endif %}

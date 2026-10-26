@@ -1,0 +1,28 @@
+---
+layout: null
+permalink: /llms.txt
+---
+# {{ site.business_name }}
+
+> In-home dog training in Pinehurst, Southern Pines and the Greater Sandhills region of North Carolina. Obedience, puppy, behavior, service dog and therapy dog training, taught in your home so the whole family learns alongside the dog. Veteran owned, with over 40 years of experience.
+
+- Phone: {{ site.phone_display }} (call or text)
+- Address: {{ site.street }}, {{ site.locality }}, {{ site.region }} {{ site.postal_code }}
+- Hours: {{ site.hours_display }}
+- Service area: {% for t in site.service_area %}{{ t }}{% unless forloop.last %}, {% endunless %}{% endfor %}, NC, and surrounding areas
+- Free in-home consultation, usually within 2 weeks of the call; custom pricing; lifetime guarantee for the lifetime of the dog
+- Schedule a free assessment: {{ "/schedule-free-assessment" | absolute_url }}
+
+## Services
+
+{% for s in site.data.services %}- [{{ s.name }}]({{ s.slug | prepend: "/" | absolute_url }}): {{ s.blurb }}
+{% endfor %}
+## Pages
+
+- [Home]({{ "/" | absolute_url }}): services, why choose us, reviews, contact
+- [About]({{ "/about" | absolute_url }}): history, services and specialties
+- [FAQs]({{ "/faqs" | absolute_url }}): service area, methods, pricing, service dogs
+- [Serving Area]({{ "/serving-area" | absolute_url }}): towns we train in
+- [Contact]({{ "/contact" | absolute_url }}): phone, address, hours, message form
+{% for post in site.posts %}- [{{ post.h1 }}]({{ post.url | absolute_url }})
+{% endfor %}

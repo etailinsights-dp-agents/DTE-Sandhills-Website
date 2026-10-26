@@ -1,0 +1,21 @@
+---
+layout: page
+title: "About Dog Training Elite of Sandhills | Pinehurst, NC"
+description: "Learn about our veteran-owned dog training services that strengthen bonds. Visit us! Pinehurst, NC."
+permalink: /about
+h1: About Dog Training Elite of Sandhills
+---
+<p>{{ site.data.about.text }}</p>
+<div class="info">
+<div><h2>Year Established</h2><p>{{ site.founding_year }}</p></div>
+<div><h2>Services</h2><ul>{% for x in site.data.about.services %}<li>{{ x }}</li>{% endfor %}</ul></div>
+<div><h2>Specialties</h2><ul>{% for x in site.data.about.specialties %}<li>{{ x }}</li>{% endfor %}</ul></div>
+<div>
+<h2>Payment Options</h2><ul>{% for x in site.payment_methods %}<li>{{ x }}</li>{% endfor %}</ul>
+<h2 style="margin-top:1.5rem">Languages</h2><ul>{% for x in site.data.about.languages %}<li>{{ x }}</li>{% endfor %}</ul>
+<h2 style="margin-top:1.5rem">Good to Know</h2>
+<h3>Accessibility</h3><ul>{% for x in site.data.about.accessibility %}<li>{{ x }}</li>{% endfor %}</ul>
+<h3 style="margin-top:1rem">From the Business</h3><ul>{% for x in site.data.about.from_the_business %}<li>{{ x }}</li>{% endfor %}</ul>
+</div>
+</div>
+<p style="margin-top:2rem"><a class="btn" href="/schedule-free-assessment">Schedule Free Assessment</a></p>

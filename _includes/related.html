@@ -1,0 +1,12 @@
+{% if page.related %}<section class="section related">
+<div class="wrap">
+<h2 class="center">Related Services</h2>
+<div class="cards cards--related">
+{% for slug in page.related %}{% assign r = site.data.services | where: "slug", slug | first %}<a class="card card--link" href="/{{ r.slug }}">
+<img src="{{ r.image | replace: '.jpg', '-card.jpg' }}" alt="{{ r.image_alt }}" loading="lazy" width="800" height="600">
+<h3>{{ r.card_title }}</h3>
+</a>
+{% endfor %}</div>
+</div>
+</section>
+{% endif %}

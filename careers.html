@@ -1,0 +1,19 @@
+---
+layout: page
+title: "Dog Training Careers | Pinehurst, NC"
+description: "Join our dog training team for a rewarding career. Learn more! Pinehurst, NC."
+permalink: /careers
+h1: Careers
+---
+<div class="intro">
+<div>
+<h2>Where Passion for Dogs Becomes a Profession</h2>
+<p>Join a dog training team that truly makes a difference. As a veteran-owned business with over 40 years of experience, Dog Training Elite of Sandhills is passionate about helping dogs and their families live better together, and we're looking for motivated, compassionate individuals who share that mission. Whether you're an experienced trainer or eager to learn, we offer hands-on mentorship, growth opportunities, and a supportive environment where your skills can shine.</p>
+<p>If you love working with dogs and want to build a rewarding, impactful career, we'd love to meet you! <a href="/contact">Contact us</a> today to learn more about our available positions or fill out our form below.</p>
+</div>
+<div class="intro__img"><img src="/images/home-intro.jpg" alt="Three dogs lie on a path in a park, with trees and grass in the background." width="800" height="600" loading="lazy"></div>
+</div>
+<h2 style="margin-top:2.5rem">Application Form</h2>
+{% if site.careers_form_url != "" %}{% include lead-form.html url=site.careers_form_url id="application-form" %}{% elsif site.careers_email != "" %}<p>Email your resume and a few lines about why you'd like to join the team to <a href="mailto:{{ site.careers_email }}">{{ site.careers_email }}</a>.</p>
+{% else %}<div class="lead-form__pending" data-form-pending><p>Call or text <a href="tel:{{ site.phone_tel }}">{{ site.phone_display }}</a> to ask about open positions.</p></div>
+{% endif %}

@@ -1,0 +1,13 @@
+---
+layout: page
+title: "Gallery | Dog Training Elite of Sandhills | Pinehurst, NC"
+description: "See our trainers and Sandhills clients at work in our dog training gallery. Learn more! Pinehurst, NC."
+permalink: /gallery
+h1: Obedience Skills in Progress
+---
+{% if site.data.gallery.size > 0 %}<div class="gallery gallery--page">
+{% for g in site.data.gallery %}<img src="{{ g.image }}" alt="{{ g.alt }}" width="400" height="400" loading="lazy">
+{% endfor %}</div>
+{% else %}<p class="center">Photos from our in-home training sessions across Pinehurst, Southern Pines and the Greater Sandhills are coming soon. In the meantime, see how we help with <a href="/obedience-training">obedience</a>, <a href="/puppy-training">puppies</a> and <a href="/service-dog-training">service dogs</a>.</p>
+{% endif %}
+<p class="center" style="margin-top:2rem"><a class="btn" href="/schedule-free-assessment">Schedule Free Assessment</a></p>
