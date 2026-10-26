@@ -1,14 +1,33 @@
 ---
 layout: service
 slug: destructive-chewing-and-digging
-title: Destructive Chewing & Digging Dog Training | Pinehurst, NC
-description: Address destructive chewing & digging with expert training. Learn more! Pinehurst, NC.
+title: "Dog Chewing & Digging Training in Pinehurst | DTE Sandhills"
+description: "Stop destructive chewing and digging with in-home training in Pinehurst, Southern Pines and the Sandhills. We find the cause and fix it. Free assessment."
 permalink: /destructive-chewing-and-digging
-h1: Destructive Chewing and Digging Dog Training
+h1: "Destructive Chewing and Digging Training in Pinehurst, NC"
 related:
 - separation-anxiety
 - excessive-barking
 - puppy-training
+faqs:
+  - q: "Why does my dog chew everything?"
+    a: >-
+      Common reasons include teething in puppies, boredom, extra energy, anxiety and attention-seeking.
+      Your trainer will work out what's driving it, because the fix depends on the cause.
+  - q: "How do I stop my dog from digging in the yard?"
+    a: >-
+      Make sure your dog gets enough exercise and mental activity, supervise yard time while you train,
+      and give your dog a spot where digging is allowed. Dogs also dig to cool off in hot weather, so make
+      sure they have shade and water.
+  - q: "Is destructive chewing a sign of separation anxiety?"
+    a: >-
+      It can be, especially if it happens only when your dog is alone. If you also see howling, pacing or
+      escape attempts, read about our separation anxiety training or ask us at your free assessment.
+  - q: "Will my dog grow out of chewing?"
+    a: >-
+      Teething puppies often chew less as their adult teeth come in. Chewing in adult dogs usually needs
+      training and better outlets. In both cases, chew toys and management keep your belongings safe while
+      your dog learns.
 ---
 ### Eliminate Your Dog's Destructive Habits Today
 

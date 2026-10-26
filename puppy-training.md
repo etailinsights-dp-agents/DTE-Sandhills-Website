@@ -1,14 +1,37 @@
 ---
 layout: service
 slug: puppy-training
-title: Puppy Training | Pinehurst, NC
-description: Get expert puppy training with tailored in-home sessions. Learn more! Pinehurst, NC.
+title: "Puppy Training in Pinehurst, NC | Dog Training Elite"
+description: "In-home puppy training in Pinehurst, Southern Pines and the Sandhills: potty and crate training, nipping, leash manners and obedience. Free assessment."
 permalink: /puppy-training
-h1: Puppy Training
+h1: "Puppy Training in Pinehurst, NC"
 related:
 - potty-training
 - obedience-training
 - socialization
+faqs:
+  - q: "How young can my puppy start training?"
+    a: >-
+      As soon as your puppy comes home, which for most puppies is around eight weeks old. Early lessons
+      like name recognition, sit, potty routines and crate comfort set the foundation for everything that
+      follows. Because we train in your home, your puppy can start before finishing the vaccine series.
+      Follow your veterinarian's advice on when it's safe to visit public places.
+  - q: "How do I stop my puppy from nipping?"
+    a: >-
+      Nipping is normal. Puppies explore with their mouths, and teething makes it worse. We teach bite
+      inhibition: redirect your puppy to a chew toy, calmly end play when teeth touch skin, and make sure
+      your puppy gets enough sleep, since overtired puppies nip more. The key is that everyone in the
+      house responds the same way.
+  - q: "Can you help with potty and crate training?"
+    a: >-
+      Yes. We'll set up a routine around your puppy's schedule, with trips outside after waking, eating,
+      drinking and play, and rewards for going in the right spot. The crate supports housebreaking and
+      gives your puppy a calm place to rest, so we introduce it gradually and never use it as punishment.
+  - q: "Does the whole family need to be involved?"
+    a: >-
+      Ideally, yes. Your puppy learns from everyone in the house, so mixed signals slow training down. You
+      and your family train alongside your trainer in every session, then keep practicing in short daily
+      sessions between visits.
 ---
 ### Start Your Puppy's Journey to Obedience Today!
 

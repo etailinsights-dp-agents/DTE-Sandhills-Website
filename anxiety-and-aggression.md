@@ -1,14 +1,37 @@
 ---
 layout: service
 slug: anxiety-and-aggression
-title: Anxiety & Aggression Dog Training | Pinehurst, NC
-description: Address anxiety & aggression in your dog with expert in-home training. Learn more! Pinehurst, NC.
+title: "Aggressive Dog Training in Pinehurst, NC | DTE Sandhills"
+description: "Help for anxious and aggressive dogs in Pinehurst, Southern Pines and the Sandhills. In-home behavior training built around your dog. Book a free assessment."
 permalink: /anxiety-and-aggression
-h1: Anxiety and Aggression Dog Training
+h1: "Anxiety and Aggression Dog Training in Pinehurst, NC"
 related:
 - fear-and-reactiveness
 - biting
 - separation-anxiety
+faqs:
+  - q: "Can you help with an aggressive dog?"
+    a: >-
+      Yes. Every case starts with an assessment: what triggers the behavior, how intense it is, who is at
+      risk and what your household needs to stay safe. Then we build a plan that combines safety
+      management with training. No honest trainer can promise a dog will never bite, but we can reduce the
+      risk and help you make steady progress. If your dog has bitten someone, please tell us when you
+      call.
+  - q: "Should I see my veterinarian first?"
+    a: >-
+      If the behavior started suddenly or has changed quickly, yes. Pain and illness can cause anxiety and
+      aggression, especially in a dog that never showed them before. For dogs with severe anxiety, your
+      veterinarian can also discuss whether medical support would help alongside training.
+  - q: "Do you use punishment to stop aggression?"
+    a: >-
+      No. Fear drives much aggression, and punishment can make fear worse. We use positive reinforcement
+      to change how your dog feels about its triggers, and our electronic collar is used only to get your
+      dog's attention, never as punishment.
+  - q: "How long does it take to see a change?"
+    a: >-
+      It depends on the behavior, how long it has been happening and how consistently the plan is
+      practiced. Many families see progress within the first few sessions; long-standing and fear-based
+      behaviors take longer. Lifetime support is part of our Platinum program, so you're never on your own after the sessions end.
 ---
 ### Help Your Anxious or Aggressive Dog Feel Calm and Confident
 

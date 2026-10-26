@@ -1,14 +1,34 @@
 ---
 layout: service
 slug: socialization
-title: Dog Socialization Training | Pinehurst, NC
-description: Enhance your dog's confidence & behavior with tailored socialization training. Learn more! Pinehurst, NC.
+title: "Dog Socialization Training in Pinehurst, NC | DTE Sandhills"
+description: "Dog socialization training in Pinehurst, Southern Pines and the Sandhills: build confidence around people, dogs and new places. Book a free assessment."
 permalink: /socialization
-h1: Socialization Dog Training
+h1: "Dog Socialization Training in Pinehurst, NC"
 related:
 - fear-and-reactiveness
 - puppy-training
 - obedience-training
+faqs:
+  - q: "Is my dog too old to be socialized?"
+    a: >-
+      No. Puppies learn about the world fastest, but adult dogs can build confidence too. With older dogs
+      we move at your dog's pace, using short, positive experiences that grow over time.
+  - q: "Is the dog park good socialization?"
+    a: >-
+      Not always. A busy dog park can overwhelm a nervous dog and teach the wrong lessons. Controlled,
+      positive meetings with calm dogs and people work better. Our group training sessions give graduates
+      that kind of structured practice.
+  - q: "What does socialization training involve?"
+    a: >-
+      We introduce your dog to new people, dogs, sounds, surfaces and places gradually and pair each
+      experience with something good, so your dog learns to expect good things. We start at home, then
+      move into real-world settings as your dog's confidence grows.
+  - q: "Can socialization help a reactive dog?"
+    a: >-
+      It can be part of the plan. Reactive dogs need careful, gradual exposure that keeps them calm enough
+      to learn. Your trainer will build the right mix of socialization and training at your free in-home
+      assessment.
 ---
 ### Enhance Your Dog's Social Skills With Expert Training
 

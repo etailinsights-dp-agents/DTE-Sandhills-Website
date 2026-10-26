@@ -1,22 +1,46 @@
-# FAQs page (Hibu copy, verbatim from the live FAQPage markup). Single source for the visible
-# accordion and the FAQPage JSON-LD, so the two cannot drift apart.
+# FAQs page. Single source for the visible accordion and the FAQPage JSON-LD, so the two cannot
+# drift apart. Plain text only in "a" (it goes into JSON-LD as-is).
+#   towns: true    appends the service_area list from _config.yml, then "a_end"
+#   link / link_text   optional "learn more" link shown under the visible answer only
 - q: What areas do you serve?
-  a: Our service area encompasses Southern Pines, Pinehurst, and the broader Sandhills region. We extend our services to Fayetteville, Sanford, Aberdeen, Pinebluff, Whispering Pines, Seven Lakes, Carthage, Rockingham, Laurinburg, Cameron, and Hope Mills.
+  towns: true
+  a: "We train in homes across the Greater Sandhills region of North Carolina, including"
+  a_end: ", and surrounding areas. If you're nearby and don't see your town, call or text us."
+  link: /serving-area
+  link_text: See our serving area
 - q: What types of dog training do you offer?
-  a: Dog Training Elite of Sandhills offers a comprehensive range of training programs including puppy training, basic obedience, service dog training, and behavior modification. Our specialized programs address issues such as leash pulling, excessive barking, nipping, potty training, and anxiety management.
+  a: Dog Training Elite of Sandhills offers a comprehensive range of training programs including puppy training, basic obedience, service dog training, therapy dog training, group training and behavior modification. Our specialized programs address issues such as leash pulling, excessive barking, nipping, potty training, aggression and anxiety.
 - q: Do you offer in-home training?
-  a: Yes, our primary approach involves personalized in-home dog training. Following this, we offer optional group classes to reinforce the skills learned in a real-world setting.
+  a: Yes, our primary approach involves personalized in-home dog training. Following this, we offer group sessions to reinforce the skills learned in a real-world setting.
+  link: /group-training
+  link_text: About group training
 - q: How does the free in-home consultation work?
-  a: To initiate the process, you can either fill out a short form or call us to arrange an appointment. Subsequently, one of our certified trainers will visit your home to evaluate your dog's specific needs and develop a tailored training plan.
+  a: To initiate the process, you can either fill out a short form or call us to arrange an appointment, usually within two weeks of your call. Subsequently, one of our certified trainers will visit your home to evaluate your dog's specific needs and develop a tailored training plan.
+- q: What happens at the free in-home assessment?
+  a: Your trainer meets you and your dog at home, asks about your goals and the problems you're seeing, and watches how your dog behaves where those problems happen. Before leaving, your trainer recommends a training plan and goes over pricing.
 - q: What training methods do you use?
-  a: Our training methodology is exclusively based on positive reinforcement. We utilize various tools to facilitate this approach, including clickers, food rewards, harnesses, and flat collars.
+  a: Our approach is balanced. Training is built on positive reinforcement, with food, praise and play rewarding the behavior we want. We also use an electronic collar, only to get your dog's attention; it is not a shock collar and is never used as punishment. Commands are practiced until they become reflexes, so your dog responds even around distractions.
+- q: How often are training sessions, and how involved does my family need to be?
+  a: Most programs run one session a week with your trainer plus about 15 minutes of daily practice between visits. You and your family train alongside your trainer in every session, because your dog needs to listen to everyone in the house, not just the trainer.
+- q: My dog only has one or two problems. Do I need a full program?
+  a: Most problem behaviors improve faster when your dog has a solid obedience foundation, so most plans start there and then focus on your specific concerns. Your trainer will recommend what your dog actually needs at your free in-home assessment.
 - q: Do you train dogs of all ages and breeds?
   a: Absolutely. Our training services cater to dogs of all life stages, from puppies to senior dogs. We work with all breeds and sizes, including small, large, giant, and specialty breeds.
+- q: Do you work with aggressive dogs?
+  a: Yes. Every case starts with an assessment of what triggers the behavior and what your household needs to stay safe, followed by a plan that combines safety management with training. If your dog has bitten someone, please tell us when you call so we can plan the first visit around safety.
+  link: /anxiety-and-aggression
+  link_text: About anxiety and aggression training
 - q: Do you offer service dog training?
-  a: Yes, we do. We provide several service dog training programs. These are customized for individuals requiring physical assistance, emotional support, or help with anxiety management.
+  a: Yes. We train service dogs for people with PTSD and other psychiatric disabilities, mobility needs and autism. A service dog is trained to perform specific tasks for a person with a disability. Emotional support animals are different and are not task trained.
+  link: /service-dog-training
+  link_text: About service dog training
 - q: What makes Dog Training Elite of Sandhills different?
   a: Our company is veteran-owned and led by Troy Chipps, a former Marine dog handler with over four decades of experience. We distinguish ourselves by focusing on equipping owners with enduring training skills.
 - q: How is pricing determined?
-  a: We determine pricing on an individual basis following your complimentary in-home consultation. Given that each dog's requirements are unique, we do not offer set rates.
+  a: We determine pricing on an individual basis following your complimentary in-home consultation. Given that each dog's requirements are unique, we do not offer set rates. Our Platinum program includes eight private in-home sessions, public and group training, and lifetime support.
+  link: /program-and-pricing
+  link_text: See Program and Pricing
+- q: Do you offer a guarantee?
+  a: Yes. Our training comes with a lifetime guarantee for the lifetime of your dog. Your trainer will go over the details at your free in-home assessment.
 - q: What issues can your training address?
   a: Our training programs are designed to address a wide range of behavioral issues. These include, but are not limited to, leash pulling, destructive chewing, excessive digging, anxiety, incessant barking, food guarding, begging, and nipping.

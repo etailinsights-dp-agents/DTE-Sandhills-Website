@@ -1,12 +1,18 @@
 ---
 layout: page
 title: "About Dog Training Elite of Sandhills | Pinehurst, NC"
-description: "Learn about our veteran-owned dog training services that strengthen bonds. Visit us! Pinehurst, NC."
+description: "Veteran-owned with over 40 years of experience, Dog Training Elite of Sandhills brings in-home dog training to Pinehurst and Southern Pines. Learn our method."
 permalink: /about
 h1: About Dog Training Elite of Sandhills
 ---
 <p>{{ site.data.about.text }}</p>
-<div class="info">
+<h2 style="margin-top:2rem">Our Training Method</h2>
+<p>Our approach is balanced. Training is built on positive reinforcement: food, praise and play reward the behavior we want. We also use an electronic collar, only to get your dog's attention; it is not a shock collar and is never used as punishment. Commands are practiced until your dog responds by reflex, the Pavlovian side of our method, even around the toughest distractions. Because you train alongside us, the results last after your trainer leaves.</p>
+{% if site.data.team.size > 0 %}<h2 style="margin-top:2rem">Meet the Team</h2>
+<div class="team">
+{% for t in site.data.team %}<div class="team__card">{% if t.photo %}<img src="{{ t.photo }}" alt="{{ t.name }}" width="600" height="600" loading="lazy">{% endif %}<h3>{{ t.name }}</h3><p class="team__role">{{ t.role }}</p><p>{{ t.bio }}</p></div>
+{% endfor %}</div>
+{% endif %}<div class="info">
 <div><h2>Year Established</h2><p>{{ site.founding_year }}</p></div>
 <div><h2>Services</h2><ul>{% for x in site.data.about.services %}<li>{{ x }}</li>{% endfor %}</ul></div>
 <div><h2>Specialties</h2><ul>{% for x in site.data.about.specialties %}<li>{{ x }}</li>{% endfor %}</ul></div>
