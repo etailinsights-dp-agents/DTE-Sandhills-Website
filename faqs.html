@@ -1,0 +1,18 @@
+---
+layout: page
+title: "Dog Training Services FAQs | Pinehurst, NC"
+description: "Get personalized in-home dog training for all breeds. Learn more! Pinehurst, NC."
+permalink: /faqs
+h1: FAQs
+---
+<div class="faq">
+{% for f in site.data.faqs %}<details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>
+{% endfor %}</div>
+<p style="margin-top:2rem"><a class="btn" href="/schedule-free-assessment">Schedule Free Assessment</a></p>
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "FAQPage",
+"mainEntity": [{% for f in site.data.faqs %}{"@type": "Question", "name": {{ f.q | jsonify }}, "acceptedAnswer": {"@type": "Answer", "text": {{ f.a | jsonify }}}}{% unless forloop.last %}, {% endunless %}{% endfor %}]
+}
+</script>
