@@ -17,7 +17,9 @@ need(re.fullmatch(r'GTM-[A-Z0-9]{6,9}', cfg.get('gtm_id') or '') and cfg['gtm_id
      "gtm_id: Darren's new GTM container ID (not Hibu's GTM-W487CGFD)")
 need(re.match(r'https://webforms\.pipedrive\.com/f/\w+', cfg.get('pipedrive_form_url') or ''),
      'pipedrive_form_url: the Sandhills Pipedrive web form embed URL (after-submit redirect to /typ)')
-need((cfg.get('privacy_url') or '').startswith('https://'), 'privacy_url: the privacy policy the footer and SMS consent link to')
+pu = cfg.get('privacy_url') or ''
+need(pu.startswith('https://') or (pu.startswith('/') and os.path.exists(os.path.join(REPO, pu.strip('/') + '.html'))),
+     'privacy_url: the privacy policy the footer and SMS consent link to')
 need(cfg.get('phone_confirmed') is True, 'phone_confirmed: which number the site shows at launch (main is ' + cfg['phone_display'] + ')')
 need(cfg.get('careers_form_url') or cfg.get('careers_email'), 'careers_form_url or careers_email: where job applications go')
 m = load(REPO)

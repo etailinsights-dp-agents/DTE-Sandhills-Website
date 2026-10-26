@@ -25,6 +25,7 @@ defaults:
 # Nothing below is repeated anywhere else in the repo; change it here and every page follows.
 # ---------------------------------------------------------------------------------------------
 business_name: Dog Training Elite of Sandhills
+legal_name: Canine Domestication Inc.   # operating company named in the privacy policy
 # Main number shown on every page. This is the number the Hibu site shows today; Darren's own
 # DTE line is phone_local. Switch the two only on the day the Google Business Profile switches.
 phone_display: "(910) 225-4401"
@@ -78,7 +79,7 @@ payment_methods: [American Express, Cash, Check, Discover, MasterCard, Visa]
 staging: true            # noindex on every page while the site is reviewed at staging.dogtrainingpinehurst.com; false at cutover
 gtm_id: ""               # new GTM container (Darren's own, not Hibu's GTM-W487CGFD)
 pipedrive_form_url: ""   # Pipedrive web form embed URL; after-submit redirect: https://www.dogtrainingpinehurst.com/typ
-privacy_url: ""          # privacy policy page the footer and SMS consent link to
+privacy_url: "/privacy-policy"   # the footer and SMS consent link here (privacy-policy.html, with texting terms)
 phone_confirmed: false   # set true once Darren confirms which number the site shows at launch
 careers_form_url: ""     # careers: a separate Pipedrive form URL, or set careers_email instead
 careers_email: ""
