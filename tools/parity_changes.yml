@@ -1,0 +1,80 @@
+# Planned post-launch changes (improvements PR, merge 2-4 weeks after launch once rankings hold).
+# tools/check_parity.py --changes tools/parity_changes.yml checks the build against these values
+# instead of the Hibu originals. Every URL must still answer, and every Hibu sentence not listed
+# under removed_text must still be on the page. Any change not recorded here fails the check.
+pages:
+  "/":
+    title: "In-Home Dog Training in Pinehurst, NC | Dog Training Elite"
+    description: "Veteran-owned, in-home dog training in Pinehurst, Southern Pines and the Sandhills: obedience, puppy, behavior and service dogs. Book a free assessment."
+    h1: "In-Home Dog Training in Pinehurst, NC"
+  "/obedience-training":
+    title: "Dog Obedience Training in Pinehurst, NC | Dog Training Elite"
+    description: "In-home obedience training in Pinehurst, Southern Pines and the Sandhills: sit, stay, come and leash manners that become reflexes. Book a free assessment."
+    h1: "Dog Obedience Training in Pinehurst, NC"
+  "/puppy-training":
+    title: "Puppy Training in Pinehurst, NC | Dog Training Elite"
+    description: "In-home puppy training in Pinehurst, Southern Pines and the Sandhills: potty and crate training, nipping, leash manners and obedience. Free assessment."
+    h1: "Puppy Training in Pinehurst, NC"
+  "/service-dog-training":
+    title: "Service Dog Training in Pinehurst, NC | Dog Training Elite"
+    description: "Service dog training in Pinehurst, Southern Pines and the Sandhills: PTSD, psychiatric, mobility and autism service dogs. Veteran-owned. Free assessment."
+    h1: "Service Dog Training in Pinehurst, NC"
+  "/therapy-dog-training":
+    title: "Therapy Dog Training in Pinehurst, NC | Dog Training Elite"
+    description: "Therapy dog training in Pinehurst, Southern Pines and the Sandhills: manners, socialization and certification prep for hospital and school visits. Call today."
+    h1: "Therapy Dog Training in Pinehurst, NC"
+  "/socialization":
+    title: "Dog Socialization Training in Pinehurst, NC | DTE Sandhills"
+    description: "Dog socialization training in Pinehurst, Southern Pines and the Sandhills: build confidence around people, dogs and new places. Book a free assessment."
+    h1: "Dog Socialization Training in Pinehurst, NC"
+  "/fear-and-reactiveness":
+    title: "Reactive Dog Training in Pinehurst, NC | Dog Training Elite"
+    description: "Help for fearful and reactive dogs in Pinehurst, Southern Pines and the Sandhills: calmer walks, fewer outbursts, more confidence. Book a free assessment."
+    h1: "Fear and Reactive Dog Training in Pinehurst, NC"
+  "/separation-anxiety":
+    title: "Separation Anxiety Training in Pinehurst, NC | DTE Sandhills"
+    description: "Separation anxiety training in Pinehurst, Southern Pines and the Sandhills: help for howling, chewing and escape attempts when alone. Book a free assessment."
+    h1: "Separation Anxiety Dog Training in Pinehurst, NC"
+  "/excessive-barking":
+    title: "Excessive Barking Training in Pinehurst, NC | DTE Sandhills"
+    description: "Stop excessive barking with in-home dog training in Pinehurst, Southern Pines and the Sandhills. We find the cause and teach a calm quiet cue. Free assessment."
+    h1: "Excessive Barking Dog Training in Pinehurst, NC"
+  "/staying-and-coming":
+    title: "Dog Recall & Stay Training in Pinehurst, NC | DTE Sandhills"
+    description: "Teach a reliable stay and recall with in-home training in Pinehurst, Southern Pines and the Sandhills, built for real-world distractions. Free assessment."
+    h1: "Stay and Recall Dog Training in Pinehurst, NC"
+  "/potty-training":
+    title: "Dog Potty Training in Pinehurst, NC | Dog Training Elite"
+    description: "In-home potty training for puppies and adult dogs in Pinehurst, Southern Pines and the Sandhills: clear routines, fewer accidents. Book a free assessment."
+    h1: "Dog Potty Training in Pinehurst, NC"
+  "/destructive-chewing-and-digging":
+    title: "Dog Chewing & Digging Training in Pinehurst | DTE Sandhills"
+    description: "Stop destructive chewing and digging with in-home training in Pinehurst, Southern Pines and the Sandhills. We find the cause and fix it. Free assessment."
+    h1: "Destructive Chewing and Digging Training in Pinehurst, NC"
+  "/about":
+    description: "Veteran-owned with over 40 years of experience, Dog Training Elite of Sandhills brings in-home dog training to Pinehurst and Southern Pines. Learn our method."
+  "/faqs":
+    title: "Dog Training FAQs, Pinehurst NC | Dog Training Elite"
+    description: "Answers about our in-home dog training in Pinehurst and the Sandhills: service area, training methods, sessions, pricing and service dogs. Call or text us."
+    h1: "Dog Training FAQs"
+    removed_text:  # Hibu answers rewritten in _data/faqs.yml (matched by prefix)
+      - "Our service area encompasses Southern Pines"
+      - "Dog Training Elite of Sandhills offers a comprehensive range of training programs"
+      - "Yes, our primary approach involves personalized in-home dog training"
+      - "To initiate the process, you can either fill out a short form"
+      - "Our training methodology is exclusively based on positive reinforcement"
+      - "Yes, we do. We provide several service dog training programs"
+  "/reviews":
+    description: "Read reviews from dog owners in Pinehurst, Southern Pines and the Sandhills about our in-home dog training, then book your own free in-home assessment."
+    h1: "Client Reviews"
+  "/blog":
+    title: "Dog Training Tips Blog | Dog Training Elite of Sandhills"
+    description: "Practical dog training tips from Dog Training Elite of Sandhills: obedience, puppies, behavior problems and service dogs, from trainers in Pinehurst, NC."
+    h1: "Dog Training Tips and Insights"
+  "/careers":
+    title: "Dog Trainer Jobs in Pinehurst, NC | Dog Training Elite"
+    description: "Join Dog Training Elite of Sandhills, a veteran-owned in-home dog training team in Pinehurst, NC. Ask about open trainer positions and apply today."
+    h1: "Careers at Dog Training Elite of Sandhills"
+  "/contact":
+    description: "Contact Dog Training Elite of Sandhills in Pinehurst, NC. Call, text or send a message to schedule your free in-home assessment. We reply the same business day."
+    h1: "Contact Us"

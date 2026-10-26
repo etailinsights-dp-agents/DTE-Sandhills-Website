@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """SEO parity check: the new build against Darren's wget mirror of the Hibu site (Oct 25, 2026).
-Usage: check_parity.py <built_site_dir> <hibu_mirror_dir>
+Usage: check_parity.py <built_site_dir> <hibu_mirror_dir> [--changes tools/parity_changes.yml]
 
 Proves, for every URL the Hibu site serves:
   1. the URL still answers on the new site (same path) or redirects to the intended page
@@ -10,11 +10,18 @@ Proves, for every URL the Hibu site serves:
      (straight quotes; whitespace collapsed). Hibu template filler is excluded by the JUNK list;
      deliberate edits are listed in EDITS and applied before comparing.
   5. the four URLs Hibu linked but never built now exist with one H1
+With --changes, titles, descriptions and H1s are checked against the planned values in that file
+instead of Hibu's, and Hibu text listed there under removed_text may be gone; everything else above
+still applies, so any change not written down in the file fails.
 The mirror is not in the repo (it holds Hibu form tokens); keep it beside the repo for this check."""
 import json, os, re, sys
 from bs4 import BeautifulSoup
 
 SITE, MIRROR = sys.argv[1], sys.argv[2]
+CHANGES = {}
+if '--changes' in sys.argv:
+    import yaml
+    CHANGES = yaml.safe_load(open(sys.argv[sys.argv.index('--changes') + 1]))['pages']
 BASE = 'https://www.dogtrainingpinehurst.com'
 REDIRECTS = {'/request-call-back-form': '/schedule-free-assessment', '/hibu-video-splash': '/', '/hibu-eng-menu': '/contact'}
 NEW_H1 = {  # Hibu had no H1 on these pages, or only Hibu's template H1 "Additional Areas Served"
@@ -98,9 +105,11 @@ for f in sorted(os.listdir(MIRROR)):
         continue
     ot, od, oh1, _ = head(old)
     nt, nd, nh1, nc = head(new)
-    if ot != nt: fails.append(f'{url}: title changed {ot!r} -> {nt!r}')
-    if od != nd: fails.append(f'{url}: description changed {od!r} -> {nd!r}')
-    want_h1 = NEW_H1.get(url, oh1[0] if oh1 else None)
+    plan = CHANGES.get(url, {})
+    removed = tuple(plan.get('removed_text', [])) + (tuple(oh1) if plan.get('h1') else ())  # a planned H1 replaces Hibu's
+    if plan.get('title', ot) != nt: fails.append(f'{url}: title {nt!r} (want {plan.get("title", ot)!r})')
+    if plan.get('description', od) != nd: fails.append(f'{url}: description {nd!r} (want {plan.get("description", od)!r})')
+    want_h1 = plan.get('h1') or NEW_H1.get(url, oh1[0] if oh1 else None)
     if nh1 != [want_h1]: fails.append(f'{url}: H1 {nh1} (want [{want_h1!r}])')
     if nc != BASE + url: fails.append(f'{url}: canonical {nc}')
     ntext = norm(new.body.get_text(' ')).casefold()  # case is styling (Hibu stores some headings in capitals)
@@ -110,10 +119,10 @@ for f in sorted(os.listdir(MIRROR)):
             if d.get('@type') == 'FAQPage':
                 for q in d['mainEntity']:
                     for t in (q['name'], re.sub(r'<[^>]+>', '', q['acceptedAnswer']['text'])):
-                        if edit(norm(t)).casefold() not in ntext: fails.append(f'{url}: FAQ text missing: {t[:70]!r}')
-    missing = [u for u in units(old) if edit(u).casefold() not in ntext and u not in DROPPED.get(url, set())]
+                        if edit(norm(t)).casefold() not in ntext and not edit(norm(t)).startswith(removed): fails.append(f'{url}: FAQ text missing: {t[:70]!r}')
+    missing = [u for u in units(old) if edit(u).casefold() not in ntext and u not in DROPPED.get(url, set()) and not edit(u).startswith(removed)]
     for m in missing: fails.append(f'{url}: Hibu text missing: {m[:90]!r}')
-    rows.append((url, 'same', 'same' if ot == nt else 'CHANGED', ('new: ' + want_h1) if url in NEW_H1 else 'same', f'{len(units(old)) - len(missing)}/{len(units(old))}'))
+    rows.append((url, 'same', 'same' if ot == nt else 'planned', ('new: ' + want_h1) if want_h1 not in oh1 else 'same', f'{len(units(old)) - len(missing)}/{len(units(old))}'))
 
 for url in PREVIOUSLY_BROKEN + ['/schedule-free-assessment']:
     bp = built_path(url)
@@ -126,4 +135,5 @@ print(f'{"url":34} {"status":34} {"title":8} {"h1":40} copy')
 for r in rows: print(f'{r[0]:34} {r[1]:34} {r[2]:8} {r[3][:40]:40} {r[4]}')
 if fails:
     print('FAIL (%d)' % len(fails)); [print(' - ' + x) for x in fails]; sys.exit(1)
-print(f'PASS: {len(rows)} URLs; every Hibu URL answers, titles and descriptions identical, all Hibu copy present')
+if CHANGES: print(f'PASS: {len(rows)} URLs; every Hibu URL answers, titles/descriptions/H1s match the plan, all Hibu copy present except planned rewrites')
+else: print(f'PASS: {len(rows)} URLs; every Hibu URL answers, titles and descriptions identical, all Hibu copy present')

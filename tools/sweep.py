@@ -20,7 +20,9 @@ LEFTOVERS = ['hibuwebsites', 'hibustudio', 'budurl', 'b.link/', 'Bullet text', '
              'Title or Question', 'Form Button', 'Hibu Plumbers', 'Gallery Heading', 'Spout Spring, VA', 'GTM-W487CGFD', '{{', '{%']
 SCHEMA = {'/': ['LocalBusiness', 'WebSite'], '/faqs': ['BreadcrumbList', 'FAQPage']}
 services = [s['slug'] for s in yaml.safe_load(open(os.path.join(REPO, '_data', 'services.yml')))]
-for s in services: SCHEMA['/' + s] = ['BreadcrumbList', 'Service']
+def front(slug):
+    return yaml.safe_load(open(os.path.join(REPO, slug + '.md'), encoding='utf-8').read().split('---')[1]) or {}
+for s in services: SCHEMA['/' + s] = sorted(['BreadcrumbList', 'Service'] + (['FAQPage'] if front(s).get('faqs') else []))
 
 pages = {}
 for root, _, files in os.walk(SITE):
@@ -76,8 +78,13 @@ for url in sorted(pages):
         if not canon or canon.group(1) != BASE + url: f.append(f'canonical {canon.group(1) if canon else None} (want {BASE + url})')
     types = []
     for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, re.S):
-        try: types.append(json.loads(b)['@type'])
-        except Exception as e: f.append(f'JSON-LD parse: {e}')
+        try: d = json.loads(b); types.append(d['@type'])
+        except Exception as e: f.append(f'JSON-LD parse: {e}'); continue
+        if d['@type'] == 'FAQPage':  # every question needs a question and an answer, and each must show on the page
+            for q in d.get('mainEntity', []):
+                qn, qa = q.get('name'), (q.get('acceptedAnswer') or {}).get('text')
+                if not qn or not qa: f.append(f'FAQ entry missing its question or answer: {(qn or qa or "")[:50]!r}')
+                elif re.sub(r'\s+', ' ', qn) not in re.sub(r'\s+', ' ', ' '.join(p.text)): f.append(f'FAQ question not visible: {qn[:50]!r}')
     if url in SCHEMA and sorted(types) != SCHEMA[url]: f.append(f'schema {sorted(types)} (want {SCHEMA[url]})')
     for a in p.links:
         href = a['href']
