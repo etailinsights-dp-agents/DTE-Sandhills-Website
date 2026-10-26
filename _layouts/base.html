@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% if site.gtm_id != "" %}<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','{{ site.gtm_id }}');</script>
+<!-- End Google Tag Manager -->
+{% endif %}<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.description }}">
+{% if site.staging %}<meta name="robots" content="noindex, nofollow">
+{% elsif page.robots %}<meta name="robots" content="{{ page.robots }}">
+{% endif %}{% unless page.robots %}<link rel="canonical" href="{{ page.url | absolute_url }}">
+{% endunless %}<meta property="og:type" content="website">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:title" content="{{ page.title }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:image" content="{{ page.og_image | default: "/images/home-hero.jpg" | absolute_url }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/images/icon.png">
+<link rel="alternate" type="application/rss+xml" title="{{ site.business_name }}" href="/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<!--
+  Every page renders through this layout: the header, menu and footer exist once, here.
+  Business details come from _config.yml; service names and links from _data/services.yml.
+-->
+{% if page.url == "/" %}{% include localbusiness.html %}{% elsif page.robots %}{% else %}{% include breadcrumbs.html %}{% endif %}</head>
+<body>
+{% if site.gtm_id != "" %}<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ site.gtm_id }}"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+{% endif %}<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="topbar wrap">
+<p class="topbar__region">Serving the<br><strong>{{ site.header_region }}</strong></p>
+<a class="topbar__logo" href="/"><img src="/images/logo.svg" alt="{{ site.business_name }}" width="353" height="143"></a>
+<div class="topbar__cta">
+<a class="btn" href="/schedule-free-assessment">Schedule Free Assessment</a>
+<p class="topbar__phone">Call or Text<br><a href="tel:{{ site.phone_tel }}">{{ site.phone_display }}</a></p>
+</div>
+<a class="topbar__call" href="tel:{{ site.phone_tel }}" aria-label="Call or text {{ site.phone_display }}"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></a>
+<button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav" id="burger"><span></span><span></span><span></span></button>
+</div>
+<nav class="nav" id="nav" aria-label="Main">
+<ul class="nav__list wrap">
+<li><a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Home</a></li>
+<li class="has-sub"><button type="button" class="nav__toggle" aria-expanded="false">Dog Training Services</button>
+<ul class="nav__sub">{% for s in site.data.services %}<li><a href="/{{ s.slug }}">{{ s.name }}</a></li>{% endfor %}</ul></li>
+<li><a href="/careers">Careers</a></li>
+<li class="has-sub"><button type="button" class="nav__toggle" aria-expanded="false">About</button>
+<ul class="nav__sub"><li><a href="/about">About</a></li><li><a href="/faqs">FAQs</a></li><li><a href="/reviews">Reviews</a></li><li><a href="/blog">Blog</a></li><li><a href="/gallery">Gallery</a></li></ul></li>
+<li class="has-sub"><button type="button" class="nav__toggle" aria-expanded="false">Contact</button>
+<ul class="nav__sub"><li><a href="/contact">Contact</a></li><li><a href="/schedule-free-assessment">Schedule Free Assessment</a></li><li><a href="/serving-area">Serving Area</a></li></ul></li>
+</ul>
+</nav>
+</header>
+<main id="main">
+{{ content }}
+</main>
+<footer class="site-footer">
+<section class="learn-more">
+<div class="wrap learn-more__in">
+<div>
+<h2 class="learn-more__title"><span>Learn more about</span> {{ site.business_name }}</h2>
+<p>Serving the Southern Pines, Pinehurst, and Greater Sandhills area, {{ site.business_name }} specializes in dog training services. Lifetime guarantee for the lifetime of the dog. 100% satisfaction from customers. Free in-home visit usually 2 weeks from time of call. Call today.</p>
+{% if site.video_url != "" %}<a class="btn" href="{{ site.video_url }}">Watch Video</a>{% endif %}
+</div>
+<img class="learn-more__badge" src="/images/insignia.svg" alt="Dog Training Elite insignia" width="146" height="143" loading="lazy">
+</div>
+</section>
+<div class="footer-cols wrap">
+<div>
+<h2 class="footer-h">Visit Us</h2>
+<address>{{ site.business_name }}<br>{{ site.street }}<br>{{ site.locality }}, {{ site.region }} {{ site.postal_code }}</address>
+<a class="btn btn--small" href="{{ site.maps_url }}" target="_blank" rel="noopener">Get Directions</a>
+</div>
+<div>
+<h2 class="footer-h">Serving Area</h2>
+<ul class="towns">{% for t in site.service_area %}<li>{{ t }}, NC</li>{% endfor %}<li>and surrounding areas</li></ul>
+</div>
+<div>
+<h2 class="footer-h">Contact Us</h2>
+<p><a href="tel:{{ site.phone_tel }}">{{ site.phone_display }}</a></p>
+<p><a href="/contact#contact-form">Send a Message</a></p>
+<p class="social">
+<a href="{{ site.facebook_url }}" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg></a>
+<a href="{{ site.instagram_url }}" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+</p>
+</div>
+<div>
+<h2 class="footer-h">Business Hours</h2>
+<p>{{ site.hours_display }}</p>
+</div>
+</div>
+<nav class="site-links wrap" aria-label="Site links">
+<ul>{% for s in site.data.services %}<li><a href="/{{ s.slug }}">{{ s.name }}</a></li>{% endfor %}<li><a href="/about">About</a></li><li><a href="/faqs">FAQs</a></li><li><a href="/reviews">Reviews</a></li><li><a href="/blog">Blog</a></li><li><a href="/gallery">Gallery</a></li><li><a href="/careers">Careers</a></li><li><a href="/serving-area">Serving Area</a></li><li><a href="/contact">Contact</a></li></ul>
+</nav>
+<div class="legal wrap">
+<p>Each Dog Training Elite location is independently owned and operated.</p>
+<p>&copy; {{ site.time | date: "%Y" }} {{ site.business_name }}. All rights reserved.{% if site.privacy_url != "" %} &middot; <a href="{{ site.privacy_url }}">Privacy Policy</a>{% endif %}</p>
+</div>
+</footer>
+<script>
+(function(){
+var burger=document.getElementById('burger'),nav=document.getElementById('nav');
+burger.addEventListener('click',function(){
+var open=!nav.classList.contains('is-open');nav.classList.toggle('is-open',open);
+burger.setAttribute('aria-expanded',String(open));burger.setAttribute('aria-label',open?'Close menu':'Open menu');
+});
+document.querySelectorAll('.nav__toggle').forEach(function(b){
+b.addEventListener('click',function(){
+var li=b.parentElement,open=!li.classList.contains('is-open');
+document.querySelectorAll('.has-sub.is-open').forEach(function(o){if(o!==li){o.classList.remove('is-open');o.querySelector('.nav__toggle').setAttribute('aria-expanded','false')}});
+li.classList.toggle('is-open',open);b.setAttribute('aria-expanded',String(open));
+});
+});
+document.addEventListener('click',function(e){if(!e.target.closest('.has-sub')){document.querySelectorAll('.has-sub.is-open').forEach(function(o){o.classList.remove('is-open');o.querySelector('.nav__toggle').setAttribute('aria-expanded','false')})}});
+document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;
+document.querySelectorAll('.has-sub').forEach(function(o){
+var t=o.querySelector('.nav__toggle'),was=o.classList.contains('is-open');
+if(o.matches(':hover'))o.classList.add('hover-off');
+o.classList.remove('is-open');t.setAttribute('aria-expanded','false');if(was)t.focus();
+});});
+document.querySelectorAll('.has-sub').forEach(function(o){o.addEventListener('mouseleave',function(){o.classList.remove('hover-off')})});
+})();
+</script>
+</body>
+</html>
