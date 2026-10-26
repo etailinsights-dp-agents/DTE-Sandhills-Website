@@ -1,0 +1,13 @@
+---
+layout: page
+title: "Dog Training Insights | Dog Training Elite of Sandhills | Pinehurst, NC"
+description: "Find expert tips for effective dog training. Learn more! Pinehurst, NC."
+permalink: /blog
+h1: Blog
+---
+{% if site.posts.size > 0 %}<ul class="postlist">
+{% for post in site.posts %}<li><a href="{{ post.url }}">{{ post.h1 }}</a><span>{{ post.date | date: "%B %-d, %Y" }}</span><p>{{ post.description }}</p></li>
+{% endfor %}</ul>
+{% else %}<p>Training tips from our team are on the way. Until then, explore our dog training services:</p>
+<ul>{% for s in site.data.services %}<li><a href="/{{ s.slug }}">{{ s.name }}</a></li>{% endfor %}</ul>
+{% endif %}
