@@ -1,0 +1,25 @@
+---
+layout: base
+---
+{% assign svc = site.data.services | where: "slug", page.slug | first %}{% include hero.html h1=page.h1 h2=site.region_line image=svc.image %}
+<section class="section">
+<div class="wrap">
+<article class="prose">
+{{ content }}
+</article>
+</div>
+</section>
+{% include callout.html %}
+{% include related.html %}
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "Service",
+"name": {{ page.h1 | jsonify }},
+"serviceType": {{ svc.name | jsonify }},
+"description": {{ page.description | jsonify }},
+"url": "{{ page.url | absolute_url }}",
+"provider": {"@type": "LocalBusiness", "@id": "{{ "/#business" | absolute_url }}", "name": {{ site.business_name | jsonify }}},
+"areaServed": [{% for t in site.service_area %}{"@type": "City", "name": {{ t | append: ", NC" | jsonify }}}{% unless forloop.last %}, {% endunless %}{% endfor %}]
+}
+</script>
