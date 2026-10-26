@@ -1,0 +1,28 @@
+# Every photo the site uses, the Hibu file it comes from, and the largest copy the live Hibu site serves.
+# Hibu's own image-to-page pairing is kept (its file names don't match their content: the file named
+# "excessive_barking-hero" is the service dog photo, and so on).
+# Single source for tools/images.py (placeholders, download list, import). Hibu's only gallery file turned out
+# to be a gray "IMAGE PLACEHOLDER" graphic, so it is not imported; gallery photos come from Darren (_data/gallery.yml).
+base: https://le-cdn.hibuwebsites.com/4bd0edfea85541a68959a479b2c282c8/dms3rep/multi/opt/
+images:
+  - {repo: images/home-hero.jpg, hibu: home-hero-1-ref247041-1920w.jpg}
+  - {repo: images/home-intro.jpg, hibu: DTE-136-1920w.jpg}
+  - {repo: images/reviews-bg.jpg, hibu: dog-training-elite-of-sandhills-review-bg-1920w.jpg}
+  - {repo: images/callout-icon.jpg, hibu: dog-training-elite-of-sandhills-call-out-icon-1920w.jpg}
+  - {repo: images/video-poster.jpg, hibu: dog-training-elite-of-sandhills-video-2880w.jpg}
+  - {repo: images/services/obedience-training.jpg, hibu: service_dog_training-hero-1-ref203454-2880w.jpg}
+  - {repo: images/services/service-dog-training.jpg, hibu: excessive_barking-hero-1-ref493841-2880w.jpg}
+  - {repo: images/services/puppy-training.jpg, hibu: dog-training-elite-puppy-hero-2880w.jpg}
+  - {repo: images/services/anxiety-and-aggression.jpg, hibu: anxiety_and_aggression-hero-1-ref758861-1920w.jpg}
+  - {repo: images/services/biting.jpg, hibu: destructive_chewing_and_digging-hero-1-ref1228651-1920w.png}
+  - {repo: images/services/destructive-chewing-and-digging.jpg, hibu: biting-hero-1-ref219726-2880w.png}
+  - {repo: images/services/excessive-barking.jpg, hibu: obedience_training-hero-1-ref237819-2880w.jpg}
+  - {repo: images/services/fear-and-reactiveness.jpg, hibu: dog-training-elite-fear-reactiveness-hero-2880w.jpg}
+  - {repo: images/services/potty-training.jpg, hibu: potty_training-hero-1-ref237862-2880w.png}
+  - {repo: images/services/separation-anxiety.jpg, hibu: separation_anxiety-hero-1-ref1262702-2880w.png}
+  - {repo: images/services/socialization.jpg, hibu: staying_and_coming-hero-1-ref237826-2880w.jpg}
+  - {repo: images/services/staying-and-coming.jpg, hibu: dog-training-elite-of-sandhills-hero-staying-and-coming-2880w.png}
+  - {repo: images/services/therapy-dog-training.jpg, hibu: therapy_dog_training-hero-1-ref1228661-2880w.png}
+video:
+  repo: videos/intro.mp4
+  url: https://videos.hibustudio.com/2026/dog-training-elite-of-sandhills-7143941233.mp4
