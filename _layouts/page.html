@@ -1,0 +1,16 @@
+---
+layout: base
+---
+<section class="page-head">
+<div class="wrap">
+<h1>{{ page.h1 }}</h1>
+{% if page.intro %}<p class="page-head__intro">{{ page.intro }}</p>{% endif %}
+</div>
+</section>
+<section class="section section--tight">
+<div class="wrap">
+<div class="prose">
+{{ content }}
+</div>
+</div>
+</section>
