@@ -1,7 +1,7 @@
 ---
 layout: base
-title: "In-Home | Dog Training Elite of Sandhills | Pinehurst, NC"
-description: "Expert in-home dog training for obedience & behavior issues. Learn more! Pinehurst, NC."
+title: "In-Home Dog Training in Pinehurst, NC | Dog Training Elite"
+description: "Veteran-owned, in-home dog training in Pinehurst, Southern Pines and the Sandhills: obedience, puppy, behavior and service dogs. Book a free assessment."
 # &nbsp; keeps "Dog Training" together on one line of the hero headline
 h1: "Professional Dog&nbsp;Training in the Sandhills Area"
 ---
@@ -18,8 +18,14 @@ h1: "Professional Dog&nbsp;Training in the Sandhills Area"
 <div class="intro__img"><img src="/images/home-intro.jpg" alt="Three dogs lie on a path in a park, with trees and grass in the background." width="800" height="600" loading="lazy"></div>
 </div>
 </section>
-<!-- Why Choose Us -->
+<!-- How It Works -->
 <section class="section why">
+<div class="wrap">
+{% include how-it-works.html %}
+</div>
+</section>
+<!-- Why Choose Us -->
+<section class="section">
 <div class="wrap">
 <h2 class="center">Why Choose Us</h2>
 <ul class="why__grid">
@@ -37,13 +43,13 @@ h1: "Professional Dog&nbsp;Training in the Sandhills Area"
 <div class="wrap">
 <h2 class="center">Our Dog Training Services</h2>
 <div class="cards">
-{% for s in site.data.services %}<div class="card">
+{% for s in site.data.services %}{% unless s.card == false %}<div class="card">
 <img src="{{ s.image | replace: '.jpg', '-card.jpg' }}" alt="{{ s.image_alt }}" width="800" height="600" loading="lazy">
 <h3>{{ s.card_title }}</h3>
 <p>{{ s.blurb }}</p>
 <a class="btn" href="/{{ s.slug }}">Learn More</a>
 </div>
-{% endfor %}</div>
+{% endunless %}{% endfor %}</div>
 </div>
 </section>
 <!-- Reviews -->
@@ -52,8 +58,8 @@ h1: "Professional Dog&nbsp;Training in the Sandhills Area"
 <div class="wrap band__in">
 <h2>Here's what our satisfied customers are saying...</h2>
 <p>At <strong>Dog Training Elite of Sandhills</strong>, we take pride in providing exceptional dog training services to our customers. We would be grateful if you could share your thoughts about our business with others. Your feedback helps us improve and helps others make informed decisions. Please take a moment to <a href="/reviews">leave a review</a> of Dog Training Elite of Sandhills and let others know what you think.</p>
-{% if site.data.reviews.size > 0 %}<div class="quotes">
-{% for r in site.data.reviews limit:2 %}<blockquote class="quote"><span class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><p>"{{ r.quote }}"</p><cite>{{ r.name }}, Google review</cite></blockquote>
+{% assign home_reviews = site.data.reviews | where: "pages", "home" %}{% if home_reviews.size > 0 %}<div class="quotes">
+{% for r in home_reviews limit:2 %}<blockquote class="quote"><span class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><p>"{{ r.quote }}"</p><cite>{{ r.name }}, Google review</cite></blockquote>
 {% endfor %}</div>
 {% endif %}</div>
 </section>
