@@ -39,8 +39,9 @@ author: "Dog Training Elite of Sandhills"
 - NO em dashes, en dashes, ellipsis characters or curly quotes. Sentence case headings. 500 to 900
   words.
 - NO prices, offers or guarantee details until Darren confirms them in writing. Training method:
-  balanced, positive reinforcement with an electronic collar used only for attention, never as
-  punishment; don't describe it any other way. No medical or legal claims beyond the ADA and North
+  describe it only as the site does (a balanced training method built for lasting results;
+  encouragement and proven techniques; commands practiced until they become reflexes). Don't name
+  collars or other training tools. No medical or legal claims beyond the ADA and North
   Carolina service dog basics already on /service-dog-training. For sudden behavior changes, the
   advice is always "see your veterinarian first".
 - No staff names, credentials or bios beyond what is already on the site (Troy Chipps, a former

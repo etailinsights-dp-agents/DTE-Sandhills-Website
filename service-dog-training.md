@@ -53,7 +53,6 @@ At Dog Training Elite of Sandhills, we specialize in professional service dog tr
 
 - Mobility assistance dogs
 - Psychiatric service dogs
-- Diabetic alert dogs
 - Seizure response dogs
 - Autism support dogs
 
@@ -86,7 +85,7 @@ Our service dog training program is designed to address these needs and more, en
 4. **Task training.** The specific tasks that help with your disability, taught in small steps until they are dependable.
 5. **Practice where you live.** Tasks rehearsed in the places your week takes you, from Pinehurst and Southern Pines to Aberdeen, Sanford and Fayetteville.
 
-We train with a balanced approach built on positive reinforcement, and you train alongside us in every session, which matters for a working team.
+We use our balanced training method, and you train alongside us in every session, which matters for a working team.
 
 ### Service Dogs, Therapy Dogs and Emotional Support Animals
 

@@ -22,11 +22,12 @@ faqs:
       If the behavior started suddenly or has changed quickly, yes. Pain and illness can cause anxiety and
       aggression, especially in a dog that never showed them before. For dogs with severe anxiety, your
       veterinarian can also discuss whether medical support would help alongside training.
-  - q: "Do you use punishment to stop aggression?"
+  - q: "What does aggression training involve?"
     a: >-
-      No. Fear drives much aggression, and punishment can make fear worse. We use positive reinforcement
-      to change how your dog feels about its triggers, and our electronic collar is used only to get your
-      dog's attention, never as punishment.
+      It starts with your dog's triggers. Our balanced training method targets the anxiety behind the
+      behavior as well as the behavior itself: your trainer teaches your dog calmer responses and coaches
+      you on safe, consistent handling at home. Because fear drives much aggression, we move at a pace
+      your dog can handle.
   - q: "How long does it take to see a change?"
     a: >-
       It depends on the behavior, how long it has been happening and how consistently the plan is

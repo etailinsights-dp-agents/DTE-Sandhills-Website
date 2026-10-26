@@ -6,13 +6,13 @@ permalink: /faqs
 h1: "Dog Training FAQs"
 ---
 {% assign towns = site.service_area | join: ", " %}<div class="faq">
-{% for f in site.data.faqs %}{% assign ans = f.a %}{% if f.towns %}{% assign ans = f.a | append: " " | append: towns | append: f.a_end %}{% endif %}<details><summary>{{ f.q }}</summary><p>{{ ans }}{% if f.link %} <a href="{{ f.link }}">{{ f.link_text }}</a>{% endif %}</p></details>
+{% for f in site.data.faqs %}{% assign ans = f.a %}{% if f.towns %}{% assign ans = f.a | append: " " | append: towns %}{% if f.towns_extra %}{% assign extra = f.towns_extra | join: ", " %}{% assign ans = ans | append: ", " | append: extra %}{% endif %}{% assign ans = ans | append: f.a_end %}{% endif %}<details><summary>{{ f.q }}</summary><p>{{ ans }}{% if f.link %} <a href="{{ f.link }}">{{ f.link_text }}</a>{% endif %}</p></details>
 {% endfor %}</div>
 <p style="margin-top:2rem"><a class="btn" href="/schedule-free-assessment">Schedule Free Assessment</a></p>
 <script type="application/ld+json">
 {
 "@context": "https://schema.org",
 "@type": "FAQPage",
-"mainEntity": [{% for f in site.data.faqs %}{% assign ans = f.a %}{% if f.towns %}{% assign ans = f.a | append: " " | append: towns | append: f.a_end %}{% endif %}{"@type": "Question", "name": {{ f.q | jsonify }}, "acceptedAnswer": {"@type": "Answer", "text": {{ ans | jsonify }}}}{% unless forloop.last %}, {% endunless %}{% endfor %}]
+"mainEntity": [{% for f in site.data.faqs %}{% assign ans = f.a %}{% if f.towns %}{% assign ans = f.a | append: " " | append: towns %}{% if f.towns_extra %}{% assign extra = f.towns_extra | join: ", " %}{% assign ans = ans | append: ", " | append: extra %}{% endif %}{% assign ans = ans | append: f.a_end %}{% endif %}{"@type": "Question", "name": {{ f.q | jsonify }}, "acceptedAnswer": {"@type": "Answer", "text": {{ ans | jsonify }}}}{% unless forloop.last %}, {% endunless %}{% endfor %}]
 }
 </script>

@@ -1,17 +1,18 @@
 # FAQs page. Single source for the visible accordion and the FAQPage JSON-LD, so the two cannot
 # drift apart. Plain text only in "a" (it goes into JSON-LD as-is).
-#   towns: true    appends the service_area list from _config.yml, then "a_end"
+#   towns: true    appends the service_area list from _config.yml, then towns_extra, then "a_end"
 #   link / link_text   optional "learn more" link shown under the visible answer only
 - q: What areas do you serve?
   towns: true
   a: "We train in homes across the Greater Sandhills region of North Carolina, including"
+  towns_extra: [Pinebluff, Seven Lakes, Rockingham, Laurinburg, Hope Mills]  # named in Hibu's FAQ, not in service_area; kept for now (Darren, Oct 2026). Move a town to service_area to list it sitewide, and delete it here.
   a_end: ", and surrounding areas. If you're nearby and don't see your town, call or text us."
   link: /serving-area
   link_text: See our serving area
 - q: What types of dog training do you offer?
   a: Dog Training Elite of Sandhills offers a comprehensive range of training programs including puppy training, basic obedience, service dog training, therapy dog training, group training and behavior modification. Our specialized programs address issues such as leash pulling, excessive barking, nipping, potty training, aggression and anxiety.
 - q: Do you offer in-home training?
-  a: Yes, our primary approach involves personalized in-home dog training. Following this, we offer group sessions to reinforce the skills learned in a real-world setting.
+  a: Yes, our primary approach involves personalized in-home dog training. Following this, every Platinum graduate can join our group sessions, which reinforce the skills learned in a real-world setting.
   link: /group-training
   link_text: About group training
 - q: How does the free in-home consultation work?
@@ -19,7 +20,7 @@
 - q: What happens at the free in-home assessment?
   a: Your trainer meets you and your dog at home, asks about your goals and the problems you're seeing, and watches how your dog behaves where those problems happen. Before leaving, your trainer recommends a training plan and goes over pricing.
 - q: What training methods do you use?
-  a: Our approach is balanced. Training is built on positive reinforcement, with food, praise and play rewarding the behavior we want. We also use an electronic collar, only to get your dog's attention; it is not a shock collar and is never used as punishment. Commands are practiced until they become reflexes, so your dog responds even around distractions.
+  a: "We use a balanced training method, built for lasting results, even with the most challenging dogs. There's no one-size-fits-all approach: your trainer pairs encouragement with proven techniques suited to your dog's breed and personality. Commands are practiced until they become reflexes, so your dog responds even around distractions, and the focus stays on long-term success rather than temporary fixes."
 - q: How often are training sessions, and how involved does my family need to be?
   a: Most programs run one session a week with your trainer plus about 15 minutes of daily practice between visits. You and your family train alongside your trainer in every session, because your dog needs to listen to everyone in the house, not just the trainer.
 - q: My dog only has one or two problems. Do I need a full program?

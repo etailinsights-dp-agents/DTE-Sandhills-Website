@@ -4,7 +4,8 @@ Every HTML page: title, one H1, description, canonical (self, www, no trailing s
 GTM present twice when gtm_id is set (absent otherwise), JSON-LD parses with the expected types,
 internal links and #anchors resolve the way GitHub Pages serves them (/x -> x.html), images exist,
 tel: links match _config.yml, new-tab links carry noopener, no Hibu leftovers or template filler in
-the source, no em/en dashes, ellipsis characters or curly quotes in visible text. Prints a page table."""
+the source, no em/en dashes, ellipsis characters, curly quotes or dollar amounts in visible text, FAQ-only
+towns not repeating service_area. Prints a page table."""
 import json, os, re, sys, yaml
 from html.parser import HTMLParser
 
@@ -18,11 +19,21 @@ NOINDEX = {'/typ', '/404.html', '/request-call-back-form', '/hibu-video-splash',
 REDIRECT = {'/request-call-back-form', '/hibu-video-splash', '/hibu-eng-menu'}
 LEFTOVERS = ['hibuwebsites', 'hibustudio', 'budurl', 'b.link/', 'Bullet text', 'Lorem', 'Phasellus', 'Keyword Term', 'Keyword in City',
              'Title or Question', 'Form Button', 'Hibu Plumbers', 'Gallery Heading', 'Spout Spring, VA', 'GTM-W487CGFD', '{{', '{%']
+NOT_SAID = {  # Darren's decisions, Oct 2026: phrase (lowercase) -> reason
+    'diabetic alert': 'Sandhills does not train diabetic alert dogs',
+    'e-collar': 'method wording follows the corporate site, which names no training tools',
+    'electronic collar': 'method wording follows the corporate site, which names no training tools',
+    'shock collar': 'method wording follows the corporate site, which names no training tools',
+    'remote collar': 'method wording follows the corporate site, which names no training tools'}
 SCHEMA = {'/': ['LocalBusiness', 'WebSite'], '/faqs': ['BreadcrumbList', 'FAQPage']}
 services = [s['slug'] for s in yaml.safe_load(open(os.path.join(REPO, '_data', 'services.yml')))]
 def front(slug):
     return yaml.safe_load(open(os.path.join(REPO, slug + '.md'), encoding='utf-8').read().split('---')[1]) or {}
 for s in services: SCHEMA['/' + s] = sorted(['BreadcrumbList', 'Service'] + (['FAQPage'] if front(s).get('faqs') else []))
+
+for q in yaml.safe_load(open(os.path.join(REPO, '_data', 'faqs.yml'))):  # FAQ-only towns must not repeat the sitewide list
+    dup = set(q.get('towns_extra') or []) & set(cfg['service_area'])
+    if dup: sys.exit(f'FAIL: towns_extra repeats service_area towns {sorted(dup)}; delete them from _data/faqs.yml')
 
 pages = {}
 for root, _, files in os.walk(SITE):
@@ -113,6 +124,9 @@ for url in sorted(pages):
     text = ' '.join(p.text)
     for ch, n in [('—', 'em dash'), ('–', 'en dash'), ('…', 'ellipsis'), ('’', 'curly apostrophe'), ('“', 'curly quote')]:
         if ch in text: f.append(f'{n} in visible text')
+    if re.search(r'\$\s?\d', text): f.append('dollar amount in visible text (no published pricing, Darren Oct 2026)')
+    for phrase in NOT_SAID:
+        if phrase in text.lower(): f.append(f'"{phrase}" in visible text ({NOT_SAID[phrase]})')
     rows.append((url, len(title.group(1)) if title else 0, len(desc.group(1)) if desc else 0, 'noindex' if noindex else 'index', ','.join(sorted(types))))
     fails += [f'{url}: {x}' for x in f]
 

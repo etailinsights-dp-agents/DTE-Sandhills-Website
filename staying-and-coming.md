@@ -25,11 +25,11 @@ faqs:
       It depends on your dog and on daily practice. A recall becomes reliable through many short,
       successful repetitions, with distractions added slowly. Your trainer will show you how to practice
       between sessions.
-  - q: "Do you use an electronic collar for recall?"
+  - q: "Should I call my dog for things it doesn't enjoy?"
     a: >-
-      Our balanced approach can include an electronic collar used only to get your dog's attention, never
-      as punishment, and it can help with recall at a distance. Your trainer will talk with you about
-      whether it's right for your dog and teach you how to use it correctly.
+      Try not to while you're building the recall. If coming when called leads to a bath, a nail trim or
+      the end of play, your dog learns to hesitate. Go and get your dog for those moments instead, and
+      save the recall cue for good things.
 ---
 ### Master Staying and Coming Commands for Your Dog
 

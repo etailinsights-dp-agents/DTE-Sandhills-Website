@@ -17,7 +17,7 @@ faqs:
   - q: "Is the dog park good socialization?"
     a: >-
       Not always. A busy dog park can overwhelm a nervous dog and teach the wrong lessons. Controlled,
-      positive meetings with calm dogs and people work better. Our group training sessions give graduates
+      positive meetings with calm dogs and people work better. Our group training sessions give Platinum graduates
       that kind of structured practice.
   - q: "What does socialization training involve?"
     a: >-

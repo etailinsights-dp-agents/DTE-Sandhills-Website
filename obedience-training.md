@@ -24,9 +24,8 @@ faqs:
   - q: "What does Pavlovian training mean?"
     a: >-
       Commands are practiced until your dog responds by reflex instead of stopping to think about it. A
-      reflexive sit or come holds up around squirrels, doorbells and other dogs. Our approach is balanced:
-      positive reinforcement, plus an electronic collar used only to get your dog's attention, never as
-      punishment.
+      reflexive sit or come holds up around squirrels, doorbells and other dogs. It's part of our balanced
+      training method, which pairs encouragement with proven techniques for lasting results.
   - q: "How long does obedience training take?"
     a: >-
       It depends on your dog's age, history and how consistently the commands are practiced. Most programs

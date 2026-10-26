@@ -12,7 +12,8 @@ titles, descriptions and copy. Jekyll on GitHub Pages, built the same way as the
 | About text, FAQs page, reviews, gallery, team | `_data/about.yml`, `_data/faqs.yml`, `_data/reviews.yml`, `_data/gallery.yml`, `_data/team.yml` |
 | Google star rating in the header and on /reviews | `google_rating`, `google_review_count`, `google_rating_checked`, `google_profile_url` in `_config.yml`. Typed in, not live: update all three values when the Google Business Profile changes (`check_launch.py` reminds you after 60 days) |
 | A service page's own FAQs (accordion + FAQPage schema) | `faqs:` in that page's front matter |
-| Platinum price, phone-consultation scheduler link | `platinum_price`, `scheduler_url` in `_config.yml` (pages hide or fall back while empty) |
+| Phone-consultation scheduler link | `scheduler_url` in `_config.yml` (button hidden while empty) |
+| Prices | None on the site, by Darren's decision (Oct 2026); the sweep fails on any dollar amount |
 | Blog posts, and Clara's publishing runbook | `_posts/`, `POSTING.md` |
 | Header, menu, footer, head tags, GTM | `_layouts/base.html` |
 | Service page template, content pages, blog posts, old-URL redirects | `_layouts/service.html`, `page.html`, `post.html`, `redirect.html` |

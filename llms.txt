@@ -11,7 +11,7 @@ permalink: /llms.txt
 - Hours: {{ site.hours_display }}
 - Service area: {% for t in site.service_area %}{{ t }}{% unless forloop.last %}, {% endunless %}{% endfor %}, NC, and surrounding areas
 - Free in-home consultation, usually within 2 weeks of the call; lifetime guarantee for the lifetime of the dog
-- Training method: balanced; positive reinforcement with an electronic collar used only for attention, never as punishment
+- Training method: balanced, built for lasting results; encouragement and proven techniques, no one-size-fits-all approach; commands practiced until they become reflexes
 - Schedule a free assessment: {{ "/schedule-free-assessment" | absolute_url }}
 
 ## Services

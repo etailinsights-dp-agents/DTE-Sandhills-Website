@@ -10,10 +10,10 @@ related:
 - socialization
 - puppy-training
 faqs:
-  - q: Do I need in-home training before group training?
+  - q: "Who can join group training?"
     a: >-
-      Yes. Group training builds on the foundation your dog learns in private, in-home sessions, so dogs
-      join once they have that foundation in place. Your trainer will tell you when your dog is ready.
+      Every client who graduates from our Platinum program. Group sessions build on the foundation your
+      dog learns in private, in-home sessions, so every dog joins with that foundation already in place.
   - q: How often are group sessions?
     a: >-
       Our Platinum program includes monthly group training sessions with other Dog Training Elite graduates.
@@ -27,7 +27,7 @@ faqs:
 
 A dog that listens perfectly in the living room can fall apart at the park. Group training closes that gap. After your private, in-home sessions, group sessions put your dog's skills to work around other dogs, other people and the noise and movement of real places, with a trainer there to coach you through it.
 
-Dog Training Elite of Sandhills offers group training for graduates of our in-home programs in Pinehurst, Southern Pines and across the Greater Sandhills region.
+Dog Training Elite of Sandhills offers group training to every client who graduates from our Platinum program, in Pinehurst, Southern Pines and across the Greater Sandhills region.
 
 ### What Group Training Builds
 

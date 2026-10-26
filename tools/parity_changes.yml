@@ -16,6 +16,8 @@ pages:
     description: "In-home puppy training in Pinehurst, Southern Pines and the Sandhills: potty and crate training, nipping, leash manners and obedience. Free assessment."
     h1: "Puppy Training in Pinehurst, NC"
   "/service-dog-training":
+    removed_text:  # Darren, Oct 2026: Sandhills does not train diabetic alert dogs
+      - "Diabetic alert dogs"
     title: "Service Dog Training in Pinehurst, NC | Dog Training Elite"
     description: "Service dog training in Pinehurst, Southern Pines and the Sandhills: PTSD, psychiatric, mobility and autism service dogs. Veteran-owned. Free assessment."
     h1: "Service Dog Training in Pinehurst, NC"
