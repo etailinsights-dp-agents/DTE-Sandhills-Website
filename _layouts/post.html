@@ -1,0 +1,27 @@
+---
+layout: base
+---
+<article class="section">
+<div class="wrap prose">
+<p class="kicker">Blog</p>
+<h1>{{ page.h1 }}</h1>
+<p class="post__meta">{% if page.author %}By {{ page.author }} &middot; {% endif %}{{ page.date | date: "%B %-d, %Y" }}</p>
+{{ content }}
+<div class="post__cta">
+<p>Have a question about your own dog? We train in your home across Pinehurst, Southern Pines and the Greater Sandhills region.</p>
+<a class="btn" href="/schedule-free-assessment">Schedule Free Assessment</a>
+</div>
+</div>
+</article>
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "BlogPosting",
+"headline": {{ page.h1 | jsonify }},
+"description": {{ page.description | jsonify }},
+"datePublished": "{{ page.date | date_to_xmlschema }}",
+"dateModified": "{{ page.date | date_to_xmlschema }}",
+"publisher": {"@type": "LocalBusiness", "@id": "{{ "/#business" | absolute_url }}", "name": {{ site.business_name | jsonify }}},
+"mainEntityOfPage": "{{ page.url | absolute_url }}"
+}
+</script>
