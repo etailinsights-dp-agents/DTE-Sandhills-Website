@@ -12,6 +12,8 @@ feed:
 exclude:
   - README.md
   - tools
+  - archive           # Hibu snapshot kept as a record; publishing it would duplicate every page and fire Hibu's GTM
+  - MANIFEST.sha256
 # typ.html is the noindex thank-you page (Ads conversion target): keep it out of sitemap.xml.
 # Redirect pages and 404.html set sitemap: false in their own front matter.
 defaults:
