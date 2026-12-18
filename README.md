@@ -10,6 +10,7 @@ titles, descriptions and copy. Jekyll on GitHub Pages, built the same way as the
 | Business details, phone, address, hours, towns, claims, launch settings | `_config.yml` |
 | Service pages list: menu, home cards, footer links, related services | `_data/services.yml` |
 | About text, FAQs, reviews, gallery | `_data/about.yml`, `_data/faqs.yml`, `_data/reviews.yml`, `_data/gallery.yml` |
+| Google star rating in the header and on /reviews | `google_rating`, `google_review_count`, `google_rating_checked`, `google_profile_url` in `_config.yml`. Typed in, not live: update all three values when the Google Business Profile changes (`check_launch.py` reminds you after 60 days) |
 | Header, menu, footer, head tags, GTM | `_layouts/base.html` |
 | Service page template, content pages, blog posts, old-URL redirects | `_layouts/service.html`, `page.html`, `post.html`, `redirect.html` |
 | Lead form (Pipedrive + ad attribution), hero, callout, structured data | `_includes/` |

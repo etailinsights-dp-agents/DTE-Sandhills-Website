@@ -36,6 +36,12 @@ a:hover{color:var(--blue-dark)}
 .topbar__region{margin:0;font-size:.95rem;line-height:1.3;color:var(--ink)}
 .topbar__region strong{display:block;font-family:var(--body);font-weight:600;font-size:1.15rem;max-width:17em}
 .topbar__logo img{height:auto;width:clamp(200px,22vw,280px)}
+/* Google rating: under the region line on desktop, a centered row under the logo on phones */
+.rating{display:inline-flex;align-items:center;gap:.4em;margin-top:.45rem;font-size:.95rem;line-height:1.2;color:var(--ink);text-decoration:none}
+.rating strong{font-weight:600}
+.rating__stars{--pct:calc(var(--rating)/5*100%);font-size:1.15rem;letter-spacing:.04em;background:linear-gradient(90deg,#F5B000 var(--pct),#CDD2D9 var(--pct));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rating__count{text-decoration:underline;text-underline-offset:2px}
+.rating:hover .rating__count{color:var(--blue)}
 .topbar__cta{justify-self:end;text-align:right}
 .topbar__cta .btn{margin-bottom:10px}
 .topbar__phone{margin:0;font-size:.95rem;line-height:1.3;color:var(--ink)}
@@ -56,7 +62,9 @@ a:hover{color:var(--blue-dark)}
 
 @media (max-width:960px){
 .topbar{grid-template-columns:1fr auto auto;gap:12px;padding-top:10px;padding-bottom:10px}
+.topbar__info{display:contents}
 .topbar__region,.topbar__cta{display:none}
+.topbar .rating{grid-column:1/-1;grid-row:2;justify-self:center;margin-top:-2px}
 .topbar__logo{grid-column:1}
 .topbar__logo img{width:180px}
 .topbar__call{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff}

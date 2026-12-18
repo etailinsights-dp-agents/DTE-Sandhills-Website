@@ -31,6 +31,17 @@ need(os.path.exists(cname) and open(cname).read().strip() == 'www.dogtrainingpin
 if cfg.get('video_url'):
     need(os.path.exists(os.path.join(REPO, cfg['video_url'].lstrip('/'))), 'video_url points at a file that is not in the repo')
 
+# Google rating in the header: typed-in numbers, so they must be well formed and are re-checked on a schedule
+if cfg.get('google_rating'):
+    import datetime
+    need(re.fullmatch(r'[1-4]\.\d|5\.0', str(cfg['google_rating'])), 'google_rating: one decimal between 1.0 and 5.0, as Google shows it')
+    need(isinstance(cfg.get('google_review_count'), int) and cfg['google_review_count'] > 0, 'google_review_count: the number of Google reviews')
+    need(str(cfg.get('google_profile_url') or '').startswith('https://'), 'google_profile_url: the Google profile the stars link to')
+    try:
+        age = (datetime.date.today() - datetime.date.fromisoformat(str(cfg.get('google_rating_checked')))).days
+        if age > 60: print(f"note: the Google rating ({cfg['google_rating']}, {cfg.get('google_review_count')} reviews) was last checked {age} days ago; "
+                           'compare it with the Google Business Profile and update google_rating, google_review_count and google_rating_checked')
+    except ValueError: need(False, 'google_rating_checked: the date the rating was read from Google, as YYYY-MM-DD')
 gal = yaml.safe_load(open(os.path.join(REPO, '_data', 'gallery.yml'))) or []
 if not gal: print('note: _data/gallery.yml is empty; /gallery shows a short text page until Darren adds photos')
 if fails:

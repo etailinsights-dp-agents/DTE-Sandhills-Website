@@ -6,7 +6,8 @@ permalink: /reviews
 h1: Reviews
 ---
 <p>At <strong>Dog Training Elite of Sandhills</strong>, we take pride in providing exceptional dog training services to our customers. We would be grateful if you could share your thoughts about our business with others. Your feedback helps us improve and helps others make informed decisions.</p>
-{% if site.google_review_url != "" %}<p><a class="btn" href="{{ site.google_review_url }}" target="_blank" rel="noopener">Leave a review on Google</a></p>
+{% if site.google_rating != "" %}<p>{% include rating.html %}</p>
+{% endif %}{% if site.google_review_url != "" %}<p><a class="btn" href="{{ site.google_review_url }}" target="_blank" rel="noopener">Leave a review on Google</a></p>
 {% endif %}{% if site.data.reviews.size > 0 %}<div class="reviews-list">
 {% for r in site.data.reviews %}<blockquote class="quote"><span class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><p>"{{ r.quote }}"</p><cite>{{ r.name }}, Google review</cite></blockquote>
 {% endfor %}</div>

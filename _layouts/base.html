@@ -40,7 +40,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 {% endif %}<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="topbar wrap">
+<div class="topbar__info">
 <p class="topbar__region">Serving the<br><strong>{{ site.header_region }}</strong></p>
+{% include rating.html %}
+</div>
 <a class="topbar__logo" href="/"><img src="/images/logo.svg" alt="{{ site.business_name }}" width="353" height="143"></a>
 <div class="topbar__cta">
 <a class="btn" href="/schedule-free-assessment">Schedule Free Assessment</a>

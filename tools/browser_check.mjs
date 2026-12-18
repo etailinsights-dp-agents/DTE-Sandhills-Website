@@ -1,7 +1,8 @@
 // Browser checks for the built Sandhills site, served by tools/pages_server.py on 127.0.0.1:8765.
 // Usage: node browser_check.mjs <site_dir> <shots_dir> [--form]
 //   default: every page at 393x659, 320x568 and 1280x800: HTTP 200, no JS errors, no sideways scroll,
-//            every image loads; mobile menu and submenus open; desktop dropdowns open and Escape closes;
+//            every image loads; the Google rating (when set in _config.yml) shows in the header above the
+//            fold; mobile menu and submenus open; desktop dropdowns open and Escape closes;
 //            hero phone button above the fold on a 393x659 phone and at 1280x800; at 1280x800 the hero
 //            headline's capital letters sit level with the top edge of the form card; old Hibu URLs
 //            redirect with the query string kept; unknown URLs get the 404 page. Writes phone and desktop
@@ -15,6 +16,8 @@ import fs from 'fs';
 import path from 'path';
 const [SITE, SHOTS, MODE] = process.argv.slice(2);
 const BASE = 'http://127.0.0.1:8765';
+// The header rating as the built home page states it, e.g. "12 Google reviews" (null when the rating is switched off)
+const RATING = (fs.readFileSync(path.join(SITE, 'index.html'), 'utf8').match(/class="rating__count">([^<]+)</) || [])[1] || null;
 const fails = [], out = [];
 const ok = (c, m) => { if (!c) fails.push(m); };
 // Stand-in for Pipedrive's loader: an empty iframe the height of the real form in each form slot.
@@ -61,6 +64,11 @@ if (MODE === '--form') {
       await pg.evaluate(async () => { document.querySelectorAll('img[loading=lazy]').forEach(i => i.loading = 'eager'); await new Promise(r => setTimeout(r, 300)); });
       const broken = await pg.evaluate(() => [...document.images].filter(i => !(i.complete && i.naturalWidth > 0)).map(i => i.getAttribute('src')));
       ok(!broken.length, `${p} ${w}: images not loading ${broken.join(', ')}`);
+      if (RATING) {  // Google rating in the header: on every page, visible without scrolling, with the configured numbers
+        const rt = pg.locator('.site-header .rating'), bb = await rt.boundingBox().catch(() => null);
+        ok(bb && bb.y >= 0 && bb.y + bb.height <= h && bb.x >= 0 && bb.x + bb.width <= w, `${p} ${w}: Google rating not visible above the fold`);
+        ok(bb && (await rt.innerText()).replace(/\s+/g, ' ').includes(RATING), `${p} ${w}: Google rating does not read "${RATING}"`);
+      }
       if (w === 393) {
         if (heroPages.includes(p)) {
           const bb = await pg.locator('.hero__phone').boundingBox();
