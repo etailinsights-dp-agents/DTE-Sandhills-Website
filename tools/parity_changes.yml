@@ -6,7 +6,7 @@ pages:
   "/":
     title: "In-Home Dog Training in Pinehurst, NC | Dog Training Elite"
     description: "Veteran-owned, in-home dog training in Pinehurst, Southern Pines and the Sandhills: obedience, puppy, behavior and service dogs. Book a free assessment."
-    h1: "In-Home Dog Training in Pinehurst, NC"
+    h1: "Professional Dog Training in the Sandhills Area"   # Darren, launch day (PR #8)
   "/obedience-training":
     title: "Dog Obedience Training in Pinehurst, NC | Dog Training Elite"
     description: "In-home obedience training in Pinehurst, Southern Pines and the Sandhills: sit, stay, come and leash manners that become reflexes. Book a free assessment."
@@ -80,3 +80,6 @@ pages:
   "/contact":
     description: "Contact Dog Training Elite of Sandhills in Pinehurst, NC. Call, text or send a message to schedule your free in-home assessment. We reply the same business day."
     h1: "Contact Us"
+    removed_text:  # launch decision (PR #4): the site shows one number, (910) 338-2395, not Hibu's (910) 225-4401
+      - "Main Phone: (910) 225-4401"
+      - "Local Phone: (910) 338-2395"

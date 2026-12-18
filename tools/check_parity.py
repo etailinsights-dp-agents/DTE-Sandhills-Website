@@ -26,14 +26,11 @@ BASE = 'https://www.dogtrainingpinehurst.com'
 REDIRECTS = {'/request-call-back-form': '/schedule-free-assessment', '/hibu-video-splash': '/', '/hibu-eng-menu': '/contact'}
 NEW_H1 = {  # Hibu had no H1 on these pages, or only Hibu's template H1 "Additional Areas Served"
     '/about': 'About Dog Training Elite of Sandhills', '/faqs': 'FAQs', '/reviews': 'Reviews', '/blog': 'Blog',
-    '/careers': 'Careers', '/contact': 'Contact', '/schedule-free-assessment': 'Schedule Free Assessment',
-    # Darren, launch day (Dec 18, 2026): the home headline replaces Hibu's "Dog Training Services"
-    '/': 'Professional Dog Training in the Sandhills Area'}
+    '/careers': 'Careers', '/contact': 'Contact', '/schedule-free-assessment': 'Schedule Free Assessment'}
+# Changes made since launch (home headline, the single phone number, titles, rewritten FAQ answers) are
+# recorded in tools/parity_changes.yml only; run with --changes to check against them.
 DROPPED = {  # page-specific Hibu text deliberately absent, with the reason
     '/': {'Obedience Skills in Progress'},  # home gallery strip: Hibu showed only placeholder tiles; it returns when _data/gallery.yml has photos
-    # Launch decision (PR #4): the site shows one number, (910) 338-2395, not Hibu's (910) 225-4401,
-    # so the contact page has a single "Main Phone" line and no "Local Phone" line.
-    '/contact': {'Main Phone: (910) 225-4401', 'Local Phone: (910) 338-2395'},
 }
 PREVIOUSLY_BROKEN = ['/anxiety-and-aggression', '/biting', '/serving-area', '/gallery']
 EDITS = [  # (Hibu text, new text): dashes rewritten, the misspelled town fixed
