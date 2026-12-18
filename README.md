@@ -16,7 +16,7 @@ titles, descriptions and copy. Jekyll on GitHub Pages, built the same way as the
 | Lead form (Pipedrive + ad attribution), hero, callout, structured data | `_includes/` |
 | Styles | `assets/css/site.css` |
 | Photo sources and the Hibu file each comes from | `tools/image_map.yml` |
-| Home hero photo: the file, where it came from, its license, and where the dog is in it | `_data/home_hero.yml`. The photo is used whole and placed so the dog's head sits between the headline and the form. To change it: `python3 tools/hero_art.py . --import <file>`, update the numbers in `_data/home_hero.yml`, then `python3 tools/hero_art.py .` to remake the backdrop, the 800 px copy and the link preview image |
+| Home hero photo: the file, where it came from, its license, and where the dog is in it | `_data/home_hero.yml`. A studio photo on plain white; `tools/hero_art.py` removes the white so the dog stands on the hero's blue, between the headline and the form. To change it: `python3 tools/hero_art.py . --import <file>`, update the numbers in `_data/home_hero.yml`, then `python3 tools/hero_art.py .` to remake the cut-out and the link preview image |
 
 **Checks (run before every delivery; the toolkit is in `tools/`, excluded from the site):**
 

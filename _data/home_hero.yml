@@ -1,28 +1,24 @@
 # The home page hero photo: where it came from and where the dog is in it.
 # Everything that depends on the photo reads this file, so it is described once:
 #   _includes/hero.html     places the photo so the dog's head sits between the headline and the form
-#   tools/hero_art.py       makes the derived images (-bg backdrop, -card 800 px copy, -og link preview image)
+#   tools/hero_art.py       makes the derived images (-cut.webp, the dog with the white background removed,
+#                           and -og.jpg, the link preview image)
 #   tools/check_launch.py   fails while source or license is empty, or while a derived image is out of date
 #   tools/browser_check.mjs proves nothing is drawn over the dog's face at phone and desktop sizes
-# To change the photo: python3 tools/hero_art.py . --import <file>, update the numbers below,
-# then python3 tools/hero_art.py . to remake the derived images.
+# The photo must be a studio shot on plain white. To change it: python3 tools/hero_art.py . --import <file>,
+# update the numbers below, then python3 tools/hero_art.py . to remake the derived images.
 photo: /images/home-hero.jpg
-width: 1206
-height: 1325
+width: 1408
+height: 1408
 # Where the photo came from, and the license or permission that lets the business use it
-source: ""
-license: ""
-# The dog's head, as fractions of the photo: its centre (x across, y down) and its width
-head_x: 0.342
-head_y: 0.226
-head_w: 0.361
-# The dog's edges, as fractions of the photo: no part of the dog is left of clear_left, right of clear_right,
-# above clear_top or below clear_bottom. The photo fades into the backdrop across the space outside them.
-clear_left: 0.137
-clear_right: 0.672
-clear_top: 0.083
-clear_bottom: 0.917
-# The colour the hero fades to below the photo (close to the photo's bottom edge)
-base: "#3f403c"
-# Link preview image (1200 x 630): top edge of the crop, as a fraction of the photo's height
-og_top: 0.04
+source: "Made by Darren and sent on Dec 18, 2026 (IMG_4701.jpeg)"
+license: "Darren's own image: he made it himself (his statement, Dec 18, 2026)"
+# The dog's head, ears included, as fractions of the photo: its centre (x across, y down) and its width
+head_x: 0.509
+head_y: 0.334
+head_w: 0.726
+# The dog runs off the bottom of the photo, so the photo fades out from this line down (fraction of its height)
+fade_bottom: 0.8
+# Link preview image (1200 x 630): the rows of the photo it shows, as fractions of the photo's height
+og_top: 0.0
+og_bottom: 0.72

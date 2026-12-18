@@ -4,7 +4,8 @@
 # Single source for tools/images.py (placeholders, download list, import). Hibu's only gallery file turned out
 # to be a gray "IMAGE PLACEHOLDER" graphic, so it is not imported; gallery photos come from Darren (_data/gallery.yml).
 # An entry without a hibu file is not a Hibu photo: the import and the download list leave it alone.
-# The home hero is one: its source, license and geometry are in _data/home_hero.yml (tools/hero_art.py).
+# The home hero is one: its source, license and geometry are in _data/home_hero.yml (tools/hero_art.py),
+# and it has no "-card" copy (the page shows the cut-out made from it).
 base: https://le-cdn.hibuwebsites.com/4bd0edfea85541a68959a479b2c282c8/dms3rep/multi/opt/
 images:
   - {repo: images/home-hero.jpg}
