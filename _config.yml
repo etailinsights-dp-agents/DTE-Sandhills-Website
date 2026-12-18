@@ -85,6 +85,14 @@ privacy_url: "/privacy-policy"   # the footer and SMS consent link here (privacy
 phone_confirmed: true   # set true once Darren confirms which number the site shows at launch
 careers_form_url: ""     # careers: a separate Pipedrive form URL, or set careers_email instead
 careers_email: "sandhills@dogtrainingelite.com"
+# Google rating, shown with stars in the header of every page and on /reviews (the Hibu site showed a
+# live star rating in its header). These numbers are typed in, not live: when the Google Business
+# Profile changes, update the rating, the count and the checked date together.
+# tools/check_launch.py reminds you once the checked date is more than 60 days old.
+google_rating: "5.0"                 # as Google shows it, one decimal; "" hides the stars everywhere
+google_review_count: 12
+google_rating_checked: "2026-12-18"  # the day the two numbers above were read from Google
+google_profile_url: "https://www.google.com/maps/search/?api=1&query=Dog+Training+Elite+of+Sandhills&query_place_id=ChIJL7bfW7m3VIgReWSSXVj96Ck"   # the stars link here: the Google profile, where the reviews are
 # Optional: features stay hidden while empty
-google_review_url: ""    # Google "write a review" link for the Reviews page
+google_review_url: "https://search.google.com/local/writereview?placeid=ChIJL7bfW7m3VIgReWSSXVj96Ck"   # Google "write a review" link for the Reviews page
 video_url: ""            # e.g. /videos/intro.mp4 once the Hibu video file is in the repo
