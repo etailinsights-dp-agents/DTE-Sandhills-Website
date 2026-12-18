@@ -2,8 +2,11 @@
 // Usage: node browser_check.mjs <site_dir> <shots_dir> [--form]
 //   default: every page at 393x659, 320x568 and 1280x800: HTTP 200, no JS errors, no sideways scroll,
 //            every image loads; mobile menu and submenus open; desktop dropdowns open and Escape closes;
-//            hero phone button above the fold on a 393x659 phone; old Hibu URLs redirect with the query
-//            string kept; unknown URLs get the 404 page. Writes phone and desktop screenshots.
+//            hero phone button above the fold on a 393x659 phone and at 1280x800; at 1280x800 the hero
+//            headline's capital letters sit level with the top edge of the form card; old Hibu URLs
+//            redirect with the query string kept; unknown URLs get the 404 page. Writes phone and desktop
+//            screenshots. The Pipedrive form is replaced by a stand-in as tall as the real one (the live
+//            form measured about 775px at desktop width), so the hero is laid out the way visitors see it.
 //   --form:  run against a build whose pipedrive_form_url is set; proves the attribution script hands
 //            gclid, UTMs and landing_url to the form on a service page, the contact page and the schedule page.
 // Set the Playwright import below to your global modules path if it differs (npm root -g).
@@ -14,10 +17,14 @@ const [SITE, SHOTS, MODE] = process.argv.slice(2);
 const BASE = 'http://127.0.0.1:8765';
 const fails = [], out = [];
 const ok = (c, m) => { if (!c) fails.push(m); };
+// Stand-in for Pipedrive's loader: an empty iframe the height of the real form in each form slot.
+const FORM_STANDIN = `document.querySelectorAll('.pipedriveWebForms').forEach(function(d){if(d.querySelector('iframe'))return;
+var f=document.createElement('iframe');f.title='form stand-in';f.style.cssText='width:100%;height:775px;border:0;display:block';d.appendChild(f);});`;
 const b = await chromium.launch();
 const ctx = async (w, h, m) => {
   const c = await b.newContext({ viewport: { width: w, height: h }, isMobile: m, hasTouch: m });
   await c.route(u => !u.href.startsWith(BASE) && !/fonts\.(googleapis|gstatic)/.test(u.href), r => r.abort());
+  await c.route('**/webforms.pipedrive.com/f/loader', r => r.fulfill({ contentType: 'application/javascript', body: FORM_STANDIN }));
   return c;
 };
 
@@ -68,6 +75,17 @@ if (MODE === '--form') {
         ok(await pg.locator('.nav__sub').first().isVisible(), `${p}: mobile submenu does not open`);
       }
       if (w === 1280) {
+        if (heroPages.includes(p)) {
+          // top of the headline's capital letters vs top edge of the form card (Darren, Dec 18 2026: "level")
+          const a = await pg.evaluate(() => { const h1 = document.querySelector('.hero h1'), cs = getComputedStyle(h1), r = h1.getBoundingClientRect();
+            const cv = document.createElement('canvas').getContext('2d'); cv.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+            const m = cv.measureText('H'), box = m.fontBoundingBoxAscent + m.fontBoundingBoxDescent;
+            return { cap: r.top + (parseFloat(cs.lineHeight) - box) / 2 + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent,
+                     card: document.querySelector('.hero__form').getBoundingClientRect().top, phone: document.querySelector('.hero__phone').getBoundingClientRect().bottom }; });
+          row.hero_cap_vs_card = +(a.cap - a.card).toFixed(1);
+          ok(Math.abs(a.cap - a.card) <= 3, `${p}: hero headline is not level with the top of the form card (off by ${row.hero_cap_vs_card}px)`);
+          ok(a.phone <= h, `${p}: hero phone button below the fold at 1280x800 (${Math.round(a.phone)})`);
+        }
         await pg.screenshot({ path: `${SHOTS}/${p === '/' ? 'home' : p.slice(1)}-desktop.png` });
         await pg.locator('.nav__toggle', { hasText: 'Dog Training Services' }).click({ timeout: 3000 })
           .catch(() => fails.push(`${p}: desktop dropdown toggle not reachable`));
