@@ -1,14 +1,36 @@
 ---
 layout: service
 slug: obedience-training
-title: Dog Obedience Training | Pinehurst, NC
-description: Get tailored obedience training for your dog. Learn more! Pinehurst, NC.
+title: "Dog Obedience Training in Pinehurst, NC | Dog Training Elite"
+description: "In-home obedience training in Pinehurst, Southern Pines and the Sandhills: sit, stay, come and leash manners that become reflexes. Book a free assessment."
 permalink: /obedience-training
-h1: Dog Obedience Training
+h1: "Dog Obedience Training in Pinehurst, NC"
 related:
 - puppy-training
 - staying-and-coming
 - socialization
+faqs:
+  - q: "What commands will my dog learn?"
+    a: >-
+      The core is sit, down, stay, come and walking nicely on a leash, then advanced obedience work, such
+      as off-leash reliability, when your dog is ready. Every plan is built around your dog and your
+      household, so we start with the commands that make the biggest difference in your daily life.
+  - q: "Why train at home instead of in a class?"
+    a: >-
+      Because your home is where your dog's habits happen. Training there lets your trainer see the real
+      problems, and it lets you and your family learn the same commands your dog is learning. Once the
+      foundation is in place, group sessions with other graduates add practice around real-world
+      distractions.
+  - q: "What does Pavlovian training mean?"
+    a: >-
+      Commands are practiced until your dog responds by reflex instead of stopping to think about it. A
+      reflexive sit or come holds up around squirrels, doorbells and other dogs. It's part of our balanced
+      training method, which pairs encouragement with proven techniques for lasting results.
+  - q: "How long does obedience training take?"
+    a: >-
+      It depends on your dog's age, history and how consistently the commands are practiced. Most programs
+      run one session a week with your trainer plus about 15 minutes of daily practice between visits.
+      Your trainer will give you an honest timeline at your free in-home assessment.
 ---
 ### Obedience Made Simple. Results Made Real.
 

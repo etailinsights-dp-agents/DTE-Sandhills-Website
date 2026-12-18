@@ -1,14 +1,36 @@
 ---
 layout: service
 slug: biting
-title: Dog Biting Training | Pinehurst, NC
-description: Address biting and nipping with expert in-home dog training. Learn more! Pinehurst, NC.
+title: "Dog Biting Training in Pinehurst, NC | Dog Training Elite"
+description: "Stop biting and nipping with in-home training in Pinehurst, Southern Pines and the Sandhills, for puppies and adult dogs. Book your free in-home assessment."
 permalink: /biting
-h1: Biting Dog Training
+h1: "Dog Biting Training in Pinehurst, NC"
 related:
 - puppy-training
 - anxiety-and-aggression
 - fear-and-reactiveness
+faqs:
+  - q: "Is puppy biting normal?"
+    a: >-
+      Yes. Puppies mouth and nip as they play, explore and teethe. The goal is bite inhibition: teaching
+      your puppy to use a soft mouth and to stop when asked. A bite from an adult dog is different and
+      should be taken seriously right away.
+  - q: "My dog bit someone. What should I do right now?"
+    a: >-
+      Make sure anyone who was hurt gets medical care. Then keep people and other pets safely apart from
+      your dog in the situations where the bite happened, and schedule a visit with your veterinarian to
+      rule out pain or illness. When you call us, tell us about the bite so we can plan the first visit
+      around safety.
+  - q: "Can a dog that bites be trained?"
+    a: >-
+      In many cases, yes. Training finds out why your dog bites, changes how your dog responds to those
+      triggers and teaches safer ways to communicate. No honest trainer can promise a dog will never bite again, but
+      training combined with good management can greatly reduce the risk.
+  - q: "We have children at home. Can you help?"
+    a: >-
+      Yes. We coach every member of the household, including how children should approach, play with and
+      give space to your dog. Until training is well along, we'll help you set up supervision and safe
+      separation so everyone stays safe.
 ---
 ### Address Biting Before It Becomes a Bigger Problem
 

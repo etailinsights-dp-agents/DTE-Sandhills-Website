@@ -55,11 +55,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <nav class="nav" id="nav" aria-label="Main">
 <ul class="nav__list wrap">
 <li><a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Home</a></li>
-<li class="has-sub"><button type="button" class="nav__toggle" aria-expanded="false">Dog Training Services</button>
-<ul class="nav__sub">{% for s in site.data.services %}<li><a href="/{{ s.slug }}">{{ s.name }}</a></li>{% endfor %}</ul></li>
-<li><a href="/careers">Careers</a></li>
+{% assign programs = site.data.services | where: "group", "programs" %}{% assign behavior = site.data.services | where: "group", "behavior" %}<li class="has-sub"><button type="button" class="nav__toggle" aria-expanded="false">Training Programs</button>
+<ul class="nav__sub">{% for s in programs %}<li><a href="/{{ s.slug }}">{{ s.name }}</a></li>{% endfor %}</ul></li>
+<li class="has-sub"><button type="button" class="nav__toggle" aria-expanded="false">Behavior Solutions</button>
+<ul class="nav__sub">{% for s in behavior %}<li><a href="/{{ s.slug }}">{{ s.name }}</a></li>{% endfor %}</ul></li>
+<li><a href="/program-and-pricing">Program &amp; Pricing</a></li>
 <li class="has-sub"><button type="button" class="nav__toggle" aria-expanded="false">About</button>
-<ul class="nav__sub"><li><a href="/about">About</a></li><li><a href="/faqs">FAQs</a></li><li><a href="/reviews">Reviews</a></li><li><a href="/blog">Blog</a></li><li><a href="/gallery">Gallery</a></li></ul></li>
+<ul class="nav__sub"><li><a href="/about">About</a></li><li><a href="/faqs">FAQs</a></li><li><a href="/reviews">Reviews</a></li><li><a href="/blog">Blog</a></li><li><a href="/gallery">Gallery</a></li><li><a href="/careers">Careers</a></li></ul></li>
 <li class="has-sub"><button type="button" class="nav__toggle" aria-expanded="false">Contact</button>
 <ul class="nav__sub"><li><a href="/contact">Contact</a></li><li><a href="/schedule-free-assessment">Schedule Free Assessment</a></li><li><a href="/serving-area">Serving Area</a></li></ul></li>
 </ul>
@@ -104,7 +106,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 </div>
 <nav class="site-links wrap" aria-label="Site links">
-<ul>{% for s in site.data.services %}<li><a href="/{{ s.slug }}">{{ s.name }}</a></li>{% endfor %}<li><a href="/about">About</a></li><li><a href="/faqs">FAQs</a></li><li><a href="/reviews">Reviews</a></li><li><a href="/blog">Blog</a></li><li><a href="/gallery">Gallery</a></li><li><a href="/careers">Careers</a></li><li><a href="/serving-area">Serving Area</a></li><li><a href="/contact">Contact</a></li></ul>
+<ul>{% for s in site.data.services %}<li><a href="/{{ s.slug }}">{{ s.name }}</a></li>{% endfor %}<li><a href="/program-and-pricing">Program &amp; Pricing</a></li><li><a href="/about">About</a></li><li><a href="/faqs">FAQs</a></li><li><a href="/reviews">Reviews</a></li><li><a href="/blog">Blog</a></li><li><a href="/gallery">Gallery</a></li><li><a href="/careers">Careers</a></li><li><a href="/serving-area">Serving Area</a></li><li><a href="/contact">Contact</a></li></ul>
 </nav>
 <div class="legal wrap">
 <p>Each Dog Training Elite location is independently owned and operated.</p>

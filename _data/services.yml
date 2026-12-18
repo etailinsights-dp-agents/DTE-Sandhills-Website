@@ -1,82 +1,121 @@
-# One entry per service page, in menu order. Single source for: the Dog Training Services menu,
-# the home page service cards, the footer Site Links, Related Services and llms.txt.
-# name: menu/footer label. card_title: home card heading (Hibu wording). blurb: home card text (Hibu, verbatim).
-# image: hero background and card photo. Hibu's own image-to-page pairing is kept (tools/image_map.yml).
+# One entry per service page, in menu order within each group. Single source for: the Training Programs
+# and Behavior Solutions menus, the home page service cards, the footer Site Links, Related Services
+# and llms.txt.
+# group: programs (Training Programs menu) or behavior (Behavior Solutions menu).
+# name: menu/footer label. card_title: home card heading. blurb: home card text (Hibu wording where Hibu had one).
+# card: false keeps a page off the home grid (the service dog sub-pages are reached from the service dog hub).
+# image: hero background and card photo (each has an 800 px -card.jpg copy). Hibu's image-to-page pairing is kept.
 - slug: obedience-training
+  group: programs
   name: Obedience Training
   card_title: Obedience Training
   blurb: Build a strong foundation with our comprehensive obedience training. From basic commands to advanced skills, we'll help your dog become a well-mannered companion you can take anywhere.
   image: /images/services/obedience-training.jpg
   image_alt: Black dog exiting a yellow and purple agility tunnel on a green lawn.
-- slug: service-dog-training
-  name: Service Dog Training
-  card_title: Service Dog Training
-  blurb: Service training teaches dogs specialized tasks that support individuals with physical, emotional, or medical needs. Through structured guidance and confidence-building exercises, dogs learn reliable behaviors that enhance daily independence and overall quality of life.
-  image: /images/services/service-dog-training.jpg
-  image_alt: A person in uniform walks a German Shepherd dog on a grassy field.
 - slug: puppy-training
+  group: programs
   name: Puppy Training
   card_title: Puppy Training
   blurb: Start your puppy off on the right paw with our specialized puppy training programs. We'll cover essential skills and socialization to shape your little one into a well-adjusted adult dog.
   image: /images/services/puppy-training.jpg
   image_alt: Golden retriever puppy sits on green grass with tongue out.
-- slug: anxiety-and-aggression
-  name: Anxiety and Aggression
-  card_title: Anxiety and Aggression
-  blurb: Dealing with an anxious or aggressive dog can be challenging, but our experienced trainers are here to help. We'll work with you to identify the root causes of your dog's behavior and develop strategies to promote calmness and confidence.
-  image: /images/services/anxiety-and-aggression.jpg
-  image_alt: Smiling woman in a denim shirt holds a small fluffy white and tan dog.
-- slug: biting
-  name: Biting
-  card_title: Biting
-  blurb: Biting behavior can be dangerous and concerning. Our trainers will address this issue head-on, teaching your dog appropriate bite inhibition and alternative behaviors to express their needs safely.
-  image: /images/services/biting.jpg
-  image_alt: Black dog in a harness bites a padded training sleeve held by a handler.
-- slug: destructive-chewing-and-digging
-  name: Destructive Chewing and Digging
-  card_title: Destructive Chewing & Digging
-  blurb: Say goodbye to destroyed furniture and backyard craters. We'll show you how to redirect your dog's natural instincts into appropriate outlets, preserving your home and your sanity.
-  image: /images/services/destructive-chewing-and-digging.jpg
-  image_alt: Brown dog surrounded by white stuffing, looking to the side with a calm expression.
-- slug: excessive-barking
-  name: Excessive Barking
-  card_title: Excessive Barking
-  blurb: Constant barking can strain relationships with neighbors and disrupt your peace. Our trainers will teach you and your dog how to communicate more effectively, reducing unnecessary noise.
-  image: /images/services/excessive-barking.jpg
-  image_alt: Man squats, petting a yellow Labrador dog in a park covered in autumn leaves.
-- slug: fear-and-reactiveness
-  name: Fear and Reactiveness
-  card_title: Fear and Reactiveness
-  blurb: Fearful or reactive dogs need patient, understanding training. We'll guide you through desensitization and counter-conditioning techniques to help your dog feel more comfortable in various situations.
-  image: /images/services/fear-and-reactiveness.jpg
-  image_alt: Golden Labrador puppy resting on a gray rug near a sunlit window.
-- slug: potty-training
-  name: Potty Training
-  card_title: Potty Training
-  blurb: Accidents in the house can be frustrating. Our potty training methods are designed to be efficient and effective, helping your dog learn where and when to do their business.
-  image: /images/services/potty-training.jpg
-  image_alt: Tan dog sits in grass, looking up, with tongue out; person's arm and hand at right.
-- slug: separation-anxiety
-  name: Separation Anxiety
-  card_title: Separation Anxiety
-  blurb: Help your dog feel secure when left alone. Our trainers will work with you to develop a plan that gradually builds your dog's confidence and reduces stress during separations.
-  image: /images/services/separation-anxiety.jpg
-  image_alt: Corgi on a burnt orange couch eating yellow crumbs.
-- slug: socialization
-  name: Socialization
-  card_title: Socialization
-  blurb: Socialization introduces dogs to new people, places, sounds, and experiences in a safe, controlled way. This training builds confidence, reduces fear-based behaviors, and helps dogs develop calm, friendly manners in a variety of environments.
-  image: /images/services/socialization.jpg
-  image_alt: Five Border Collies sit together on green grass; four are orange and white, one black and white, all with happy expressions.
-- slug: staying-and-coming
-  name: Staying and Coming
-  card_title: Staying and Coming
-  blurb: Training dogs to "stay" and "come" strengthens essential obedience skills and reinforces safety. This service teaches dogs to maintain control, respond consistently, and return promptly when called, no matter the distraction.
-  image: /images/services/staying-and-coming.jpg
-  image_alt: Brown dog sits and watches a person holding a leash, waiting for a cue.
+- slug: service-dog-training
+  group: programs
+  name: Service Dog Training
+  card_title: Service Dog Training
+  blurb: Service training teaches dogs specialized tasks that support individuals with physical, emotional, or medical needs. Through structured guidance and confidence-building exercises, dogs learn reliable behaviors that enhance daily independence and overall quality of life.
+  image: /images/services/service-dog-training.jpg
+  image_alt: A person in uniform walks a German Shepherd dog on a grassy field.
+- slug: ptsd-service-dog-training
+  group: programs
+  name: PTSD Service Dogs
+  card_title: PTSD Service Dogs
+  card: false
+  blurb: Service dogs trained to help veterans and civilians living with PTSD, with tasks such as deep pressure, interrupting rising anxiety and creating space in public.
+  image: /images/services/service-dog-training.jpg
+  image_alt: A person in uniform walks a German Shepherd dog on a grassy field.
+- slug: autism-service-dog-training
+  group: programs
+  name: Autism Service Dogs
+  card_title: Autism Service Dogs
+  card: false
+  blurb: Service dogs trained to help children and adults with autism, with tasks such as tethering for safety, tracking and calming deep pressure.
+  image: /images/services/therapy-dog-training.jpg
+  image_alt: Man and girl with a German Shepherd dog in front of a wooden structure.
 - slug: therapy-dog-training
+  group: programs
   name: Therapy Dog Training
   card_title: Therapy Dog Training
   blurb: Therapy dog training prepares dogs to provide comfort, calm, and emotional support in settings such as schools, hospitals, and care facilities. Dogs learn to be gentle, patient, and well-mannered, creating positive, uplifting interactions for the people they visit.
   image: /images/services/therapy-dog-training.jpg
   image_alt: Man and girl with a German Shepherd dog in front of a wooden structure.
+- slug: anxiety-and-aggression
+  group: programs
+  name: Anxiety and Aggression
+  card_title: Anxiety and Aggression
+  blurb: Dealing with an anxious or aggressive dog can be challenging, but our experienced trainers are here to help. We'll work with you to identify the root causes of your dog's behavior and develop strategies to promote calmness and confidence.
+  image: /images/services/anxiety-and-aggression.jpg
+  image_alt: Smiling woman in a denim shirt holds a small fluffy white and tan dog.
+- slug: group-training
+  group: programs
+  name: Group Training
+  card_title: Group Training
+  blurb: Group training sessions put your dog's skills to work around other dogs, people and real-world distractions, building on what you learned in your in-home sessions.
+  image: /images/home-intro.jpg
+  image_alt: Three dogs lie on a path in a park, with trees and grass in the background.
+- slug: socialization
+  group: behavior
+  name: Socialization
+  card_title: Socialization
+  blurb: Socialization introduces dogs to new people, places, sounds, and experiences in a safe, controlled way. This training builds confidence, reduces fear-based behaviors, and helps dogs develop calm, friendly manners in a variety of environments.
+  image: /images/services/socialization.jpg
+  image_alt: Five Border Collies sit together on green grass; four are orange and white, one black and white, all with happy expressions.
+- slug: biting
+  group: behavior
+  name: Biting
+  card_title: Biting
+  blurb: Biting behavior can be dangerous and concerning. Our trainers will address this issue head-on, teaching your dog appropriate bite inhibition and alternative behaviors to express their needs safely.
+  image: /images/services/biting.jpg
+  image_alt: Black dog in a harness bites a padded training sleeve held by a handler.
+- slug: fear-and-reactiveness
+  group: behavior
+  name: Fear and Reactiveness
+  card_title: Fear and Reactiveness
+  blurb: Fearful or reactive dogs need patient, understanding training. We'll guide you through desensitization and counter-conditioning techniques to help your dog feel more comfortable in various situations.
+  image: /images/services/fear-and-reactiveness.jpg
+  image_alt: Golden Labrador puppy resting on a gray rug near a sunlit window.
+- slug: separation-anxiety
+  group: behavior
+  name: Separation Anxiety
+  card_title: Separation Anxiety
+  blurb: Help your dog feel secure when left alone. Our trainers will work with you to develop a plan that gradually builds your dog's confidence and reduces stress during separations.
+  image: /images/services/separation-anxiety.jpg
+  image_alt: Corgi on a burnt orange couch eating yellow crumbs.
+- slug: excessive-barking
+  group: behavior
+  name: Excessive Barking
+  card_title: Excessive Barking
+  blurb: Constant barking can strain relationships with neighbors and disrupt your peace. Our trainers will teach you and your dog how to communicate more effectively, reducing unnecessary noise.
+  image: /images/services/excessive-barking.jpg
+  image_alt: Man squats, petting a yellow Labrador dog in a park covered in autumn leaves.
+- slug: staying-and-coming
+  group: behavior
+  name: Staying and Coming
+  card_title: Staying and Coming
+  blurb: Training dogs to "stay" and "come" strengthens essential obedience skills and reinforces safety. This service teaches dogs to maintain control, respond consistently, and return promptly when called, no matter the distraction.
+  image: /images/services/staying-and-coming.jpg
+  image_alt: Brown dog sits and watches a person holding a leash, waiting for a cue.
+- slug: potty-training
+  group: behavior
+  name: Potty Training
+  card_title: Potty Training
+  blurb: Accidents in the house can be frustrating. Our potty training methods are designed to be efficient and effective, helping your dog learn where and when to do their business.
+  image: /images/services/potty-training.jpg
+  image_alt: Tan dog sits in grass, looking up, with tongue out; person's arm and hand at right.
+- slug: destructive-chewing-and-digging
+  group: behavior
+  name: Destructive Chewing and Digging
+  card_title: Destructive Chewing & Digging
+  blurb: Say goodbye to destroyed furniture and backyard craters. We'll show you how to redirect your dog's natural instincts into appropriate outlets, preserving your home and your sanity.
+  image: /images/services/destructive-chewing-and-digging.jpg
+  image_alt: Brown dog surrounded by white stuffing, looking to the side with a calm expression.

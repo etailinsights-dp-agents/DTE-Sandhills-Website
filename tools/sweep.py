@@ -5,7 +5,8 @@ GTM present twice when gtm_id is set (absent otherwise), JSON-LD parses with the
 internal links and #anchors resolve the way GitHub Pages serves them (/x -> x.html), images exist
 (src, every srcset candidate and og:image),
 tel: links match _config.yml, new-tab links carry noopener, no Hibu leftovers or template filler in
-the source, no em/en dashes, ellipsis characters or curly quotes in visible text. Prints a page table."""
+the source, no em/en dashes, ellipsis characters, curly quotes or dollar amounts in visible text, FAQ-only
+towns not repeating service_area. Prints a page table."""
 import json, os, re, sys, yaml
 from html.parser import HTMLParser
 
@@ -19,9 +20,21 @@ NOINDEX = {'/typ', '/404.html', '/request-call-back-form', '/hibu-video-splash',
 REDIRECT = {'/request-call-back-form', '/hibu-video-splash', '/hibu-eng-menu'}
 LEFTOVERS = ['hibuwebsites', 'hibustudio', 'budurl', 'b.link/', 'Bullet text', 'Lorem', 'Phasellus', 'Keyword Term', 'Keyword in City',
              'Title or Question', 'Form Button', 'Hibu Plumbers', 'Gallery Heading', 'Spout Spring, VA', 'GTM-W487CGFD', '{{', '{%']
+NOT_SAID = {  # Darren's decisions, Oct 2026: phrase (lowercase) -> reason
+    'diabetic alert': 'Sandhills does not train diabetic alert dogs',
+    'e-collar': 'method wording follows the corporate site, which names no training tools',
+    'electronic collar': 'method wording follows the corporate site, which names no training tools',
+    'shock collar': 'method wording follows the corporate site, which names no training tools',
+    'remote collar': 'method wording follows the corporate site, which names no training tools'}
 SCHEMA = {'/': ['LocalBusiness', 'WebSite'], '/faqs': ['BreadcrumbList', 'FAQPage']}
 services = [s['slug'] for s in yaml.safe_load(open(os.path.join(REPO, '_data', 'services.yml')))]
-for s in services: SCHEMA['/' + s] = ['BreadcrumbList', 'Service']
+def front(slug):
+    return yaml.safe_load(open(os.path.join(REPO, slug + '.md'), encoding='utf-8').read().split('---')[1]) or {}
+for s in services: SCHEMA['/' + s] = sorted(['BreadcrumbList', 'Service'] + (['FAQPage'] if front(s).get('faqs') else []))
+
+for q in yaml.safe_load(open(os.path.join(REPO, '_data', 'faqs.yml'))):  # FAQ-only towns must not repeat the sitewide list
+    dup = set(q.get('towns_extra') or []) & set(cfg['service_area'])
+    if dup: sys.exit(f'FAIL: towns_extra repeats service_area towns {sorted(dup)}; delete them from _data/faqs.yml')
 
 pages = {}
 for root, _, files in os.walk(SITE):
@@ -77,8 +90,13 @@ for url in sorted(pages):
         if not canon or canon.group(1) != BASE + url: f.append(f'canonical {canon.group(1) if canon else None} (want {BASE + url})')
     types = []
     for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, re.S):
-        try: types.append(json.loads(b)['@type'])
-        except Exception as e: f.append(f'JSON-LD parse: {e}')
+        try: d = json.loads(b); types.append(d['@type'])
+        except Exception as e: f.append(f'JSON-LD parse: {e}'); continue
+        if d['@type'] == 'FAQPage':  # every question needs a question and an answer, and each must show on the page
+            for q in d.get('mainEntity', []):
+                qn, qa = q.get('name'), (q.get('acceptedAnswer') or {}).get('text')
+                if not qn or not qa: f.append(f'FAQ entry missing its question or answer: {(qn or qa or "")[:50]!r}')
+                elif re.sub(r'\s+', ' ', qn) not in re.sub(r'\s+', ' ', ' '.join(p.text)): f.append(f'FAQ question not visible: {qn[:50]!r}')
     if url in SCHEMA and sorted(types) != SCHEMA[url]: f.append(f'schema {sorted(types)} (want {SCHEMA[url]})')
     for a in p.links:
         href = a['href']
@@ -112,6 +130,9 @@ for url in sorted(pages):
     text = ' '.join(p.text)
     for ch, n in [('—', 'em dash'), ('–', 'en dash'), ('…', 'ellipsis'), ('’', 'curly apostrophe'), ('“', 'curly quote')]:
         if ch in text: f.append(f'{n} in visible text')
+    if re.search(r'\$\s?\d', text): f.append('dollar amount in visible text (no published pricing, Darren Oct 2026)')
+    for phrase in NOT_SAID:
+        if phrase in text.lower(): f.append(f'"{phrase}" in visible text ({NOT_SAID[phrase]})')
     rows.append((url, len(title.group(1)) if title else 0, len(desc.group(1)) if desc else 0, 'noindex' if noindex else 'index', ','.join(sorted(types))))
     fails += [f'{url}: {x}' for x in f]
 

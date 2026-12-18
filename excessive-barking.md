@@ -1,14 +1,31 @@
 ---
 layout: service
 slug: excessive-barking
-title: Excessive Barking Dog Training | Pinehurst, NC
-description: Address excessive barking with tailored training solutions. Learn more! Pinehurst, NC.
+title: "Excessive Barking Training in Pinehurst, NC | DTE Sandhills"
+description: "Stop excessive barking with in-home dog training in Pinehurst, Southern Pines and the Sandhills. We find the cause and teach a calm quiet cue. Free assessment."
 permalink: /excessive-barking
-h1: Excessive Barking Dog Training
+h1: "Excessive Barking Dog Training in Pinehurst, NC"
 related:
 - separation-anxiety
 - fear-and-reactiveness
 - obedience-training
+faqs:
+  - q: "Why does my dog bark so much?"
+    a: >-
+      Common causes include guarding the home, boredom, anxiety, excitement and wanting attention. The
+      right fix depends on the cause, so finding it is the first step in every barking plan.
+  - q: "Should I yell at my dog to stop barking?"
+    a: >-
+      It usually doesn't help. To your dog, yelling can sound like you're barking along. Calmly teaching a
+      quiet cue and rewarding your dog for settling works much better.
+  - q: "Can you stop barking at the door and windows?"
+    a: >-
+      Yes. We teach your dog to go to a place and stay calm when the doorbell rings, along with a quiet
+      cue. Simple changes, like blocking the view of the street, make training easier.
+  - q: "Will my dog stop barking completely?"
+    a: >-
+      No, and you wouldn't want it to. Barking is how dogs communicate. The goal is a dog that barks less,
+      settles quickly and stops when you ask.
 ---
 ### Stop Your Dog's Excessive Barking Today!
 

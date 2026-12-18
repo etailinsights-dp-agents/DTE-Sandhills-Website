@@ -1,14 +1,34 @@
 ---
 layout: service
 slug: fear-and-reactiveness
-title: Fear & Reactiveness Dog Training | Pinehurst, NC
-description: Address fear & reactiveness in dogs with expert training. Learn more! Pinehurst, NC.
+title: "Reactive Dog Training in Pinehurst, NC | Dog Training Elite"
+description: "Help for fearful and reactive dogs in Pinehurst, Southern Pines and the Sandhills: calmer walks, fewer outbursts, more confidence. Book a free assessment."
 permalink: /fear-and-reactiveness
-h1: Fear and Reactiveness Dog Training
+h1: "Fear and Reactive Dog Training in Pinehurst, NC"
 related:
 - anxiety-and-aggression
 - socialization
 - separation-anxiety
+faqs:
+  - q: "What is reactivity?"
+    a: >-
+      Reactivity is barking, lunging or pulling at other dogs, people, cars or other triggers, usually on
+      leash. It most often comes from fear, frustration or overexcitement, and it is very common.
+  - q: "Can a reactive dog change?"
+    a: >-
+      In most cases, yes. Training keeps your dog far enough from triggers to stay calm, changes how your
+      dog feels about them through desensitization and counter-conditioning, and gives you leash handling
+      skills for walks. Progress depends on the dog and on consistent practice.
+  - q: "Should I stop walking my reactive dog?"
+    a: >-
+      Not necessarily. While you train, choose quieter routes and times, give triggers plenty of distance
+      and keep walks short and positive. Your trainer will help you plan walks that build progress instead
+      of setbacks.
+  - q: "Should I talk to my veterinarian?"
+    a: >-
+      Yes, if the fear or reactivity started suddenly or is getting worse. Pain and illness can make dogs
+      fearful and reactive. For severe fear, your veterinarian can also discuss whether medical support
+      would help alongside training.
 ---
 ### Turning Triggers Into Triumphs With Compassionate Training
 

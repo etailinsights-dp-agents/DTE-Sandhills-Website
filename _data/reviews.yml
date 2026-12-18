@@ -1,6 +1,7 @@
-# Google reviews for the Reviews page and the home page reviews band. Verbatim excerpts only, from
-# Darren's Sandhills Google review export (not supplied yet). Hibu's review widget goes away with Hibu.
-# Format:
+# Google reviews: verbatim, contiguous excerpts only, from Darren's Sandhills Google review export.
+# Hibu's review widget goes away with Hibu. pages: where the quote shows: "home", "reviews-page" is implied
+# (the Reviews page lists every entry), and any service page slug (up to 2 quotes show per page).
 # - quote: "Exact contiguous excerpt from the review."
 #   name: Reviewer Full Name
+#   pages: [home, puppy-training]
 []
