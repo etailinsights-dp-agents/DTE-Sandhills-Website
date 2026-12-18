@@ -20,6 +20,7 @@ titles, descriptions and copy. Jekyll on GitHub Pages, built the same way as the
 | Lead form (Pipedrive + ad attribution), hero, callout, structured data | `_includes/` |
 | Styles | `assets/css/site.css` |
 | Photo sources and the Hibu file each comes from | `tools/image_map.yml` |
+| Home hero photo: the file, where it came from, its license, and where the dog is in it | `_data/home_hero.yml`. A studio photo on plain white; `tools/hero_art.py` removes the white so the dog stands on the hero's blue, between the headline and the form. To change it: `python3 tools/hero_art.py . --import <file>`, update the numbers in `_data/home_hero.yml`, then `python3 tools/hero_art.py .` to remake the cut-out and the link preview image |
 
 **Checks (run before every delivery; the toolkit is in `tools/`, excluded from the site):**
 
@@ -34,6 +35,7 @@ python3 tools/pages_server.py /tmp/site 8765 &             # serve like GitHub P
 node tools/browser_check.mjs /tmp/site /tmp/shots          # every page at phone and desktop sizes
 python3 tools/check_launch.py .                            # launch gate: fails until the site can go live
 python3 tools/images.py import . <download_dir>            # Hibu photos -> images/ (JPEG, 1920 px max)
+python3 tools/hero_art.py . --check                        # home hero photo, its numbers and derived images agree
 ```
 
 `staging: true` in `_config.yml` puts noindex on every page while the site is reviewed on

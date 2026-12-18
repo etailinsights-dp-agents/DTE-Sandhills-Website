@@ -98,6 +98,45 @@ a:hover{color:var(--blue-dark)}
    Montserrat's gap between the line box and its cap height at line-height 1.2), and the type is sized
    so a line as long as "DOG TRAINING IN THE" fits the text column at every width */
 @media (min-width:861px){.hero h1{font-size:min(4.3vw,3rem);margin-top:-.24em}}
+/* Home hero with a subject photo (.hero--art, switched on by art= on the hero include).
+   The dog sits between the headline and the form on wide screens and beside the claims on phones, and nothing is
+   drawn over its face (tools/browser_check.mjs holds that). The photo is a studio shot on white; tools/hero_art.py
+   removes the white (-cut.webp) so the dog stands on the hero's blue. Numbers about the photo come from
+   _data/home_hero.yml as custom properties on the section: --iw --ih its size; --hx --hy --hw the head's centre
+   and width; --fb where the bottom of the photo starts to fade out (all fractions of the photo).
+   Each layout sets: --headw the head's width on screen; --hl the head's left edge, measured from the left of the
+   text column; --at the photo's top edge, measured down from the top of the claims (wide screens: beside the
+   text; phones: low enough that the fading bottom of the photo is tucked behind the form); --gap the space kept
+   between the text and the head. Worked out from those: --pw --ph the photo's size on screen. --u is the width of .wrap's
+   content: the wide layout is drawn for --u = 1120px and scales with it, so the dog keeps its place between the
+   text and the form at every width. */
+.hero--art{--u:calc(min(100vw,var(--max)) - 2*var(--gutter));--pw:calc(var(--headw)/var(--hw));--ph:calc(var(--pw)*var(--ih)/var(--iw));--hgap:clamp(24px,4vw,56px);background:linear-gradient(105deg,#061d38 0%,#0a3360 58%,#0c4580 100%)}
+.hero--art .hero__in{gap:var(--hgap)}
+.hero--art::before{content:none}
+.hero--art .hero__text,.hero--art .hero__cta{position:relative}
+.hero--art .hero__claims{max-width:calc(var(--hl) - var(--gap))}
+.hero__art{position:absolute;z-index:-1;pointer-events:none;left:calc(var(--hl) + var(--headw)/2 - var(--hx)*var(--pw));top:var(--at);width:var(--pw);height:var(--ph)}
+/* a soft light behind the dog, and the photo fading out where the dog runs off its bottom edge */
+.hero__art::before{content:"";position:absolute;inset:-24%;background:radial-gradient(closest-side,rgba(70,150,235,.4),rgba(70,150,235,0))}
+.hero__art img{position:relative;width:100%;height:100%;-webkit-mask-image:linear-gradient(180deg,#000 calc(var(--fb)*100%),transparent 100%);mask-image:linear-gradient(180deg,#000 calc(var(--fb)*100%),transparent 100%)}
+@media (min-width:861px){
+.hero--art{--headw:calc(var(--u)*.222);--hl:calc(var(--u)*.367);--at:calc(var(--u)*.0268 - var(--hy)*var(--ph));--gap:calc(var(--u)*.05)}
+.hero--art h1{font-size:calc(var(--u)*.0343);max-width:calc(var(--u)*.402)}
+.hero--art .hero__sub{font-size:calc(var(--u)*.0197);max-width:calc(var(--u)*.402)}
+.hero--art .hero__claims{font-size:clamp(.95rem,calc(var(--u)*.0164),1.15rem)}
+.hero--art .hero__claims li{text-wrap:balance}
+}
+@media (max-width:860px){
+.hero--art{--headw:min(34vw,200px);--hl:calc(var(--u) - var(--headw));--at:calc(100% + var(--hgap) - var(--fb)*var(--ph));--gap:14px}
+.hero--art .hero__claims li{line-height:1.35;margin:.3em 0}
+}
+/* tablets: the head reaches up beside the line above the claims, so that line stops short of it */
+@media (min-width:601px) and (max-width:860px){.hero--art .hero__sub{max-width:calc(var(--hl) - 24px)}}
+/* small phones: a slightly smaller head leaves the claims room to stay at two lines each */
+@media (max-width:380px){.hero--art{--headw:29.5vw}}
+/* very narrow phones: the dog is smaller and sits 8px into the page margin so it clears the phone button, and the
+   hero starts a little higher to keep that button above the fold */
+@media (max-width:350px){.hero--art{--headw:27vw;--hl:calc(var(--u) - var(--headw) + 8px)}.hero--art .hero__in{padding-top:22px}}
 
 .lead-form .fine{font-size:.78rem;line-height:1.5;color:var(--muted);margin:.75rem 0 0}
 .lead-form__pending{background:var(--light);border:2px dashed var(--blue);border-radius:8px;padding:18px;text-align:center}

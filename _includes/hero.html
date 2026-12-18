@@ -1,11 +1,15 @@
-<section class="hero">
+{% assign art = include.art %}{% if art %}<section class="hero hero--art" style="--iw:{{ art.width }};--ih:{{ art.height }};--hx:{{ art.head_x }};--hy:{{ art.head_y }};--hw:{{ art.head_w }};--fb:{{ art.fade_bottom }}">
+{% else %}<section class="hero">
 <img class="hero__bg" src="{{ include.image }}" srcset="{{ include.image | replace: '.jpg', '-card.jpg' }} 800w, {{ include.image }} 1920w" sizes="100vw" alt="" fetchpriority="high">
-<div class="hero__in wrap">
+{% endif %}<div class="hero__in wrap">
 <div class="hero__text">
 <h1>{{ include.h1 }}</h1>
 <h2 class="hero__sub">{{ include.h2 }}</h2>
-<ul class="hero__claims">{% for c in site.claims %}<li>{{ c }}</li>{% endfor %}</ul>
+<div class="hero__cta">
+{% if art %}<div class="hero__art"><img src="{{ art.photo | replace: '.jpg', '-cut.webp' }}" width="{{ art.width }}" height="{{ art.height }}" alt="" fetchpriority="high"></div>
+{% endif %}<ul class="hero__claims">{% for c in site.claims %}<li>{{ c }}</li>{% endfor %}</ul>
 <a class="btn btn--light hero__phone" href="tel:{{ site.phone_tel }}">{{ site.phone_display }}</a>
+</div>
 </div>
 <div class="hero__form">
 <p class="hero__form-title">Schedule Free Assessment</p>

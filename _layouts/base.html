@@ -19,7 +19,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta property="og:title" content="{{ page.title }}">
 <meta property="og:description" content="{{ page.description }}">
-<meta property="og:image" content="{{ page.og_image | default: "/images/home-hero.jpg" | absolute_url }}">
+{% assign og = site.data.home_hero.photo | replace: ".jpg", "-og.jpg" %}<meta property="og:image" content="{{ page.og_image | default: og | absolute_url }}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/images/icon.png">
 <link rel="alternate" type="application/rss+xml" title="{{ site.business_name }}" href="/feed.xml">

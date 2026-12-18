@@ -2,7 +2,8 @@
 """Site-wide sweep of a built Sandhills site. Usage: sweep.py <repo> <site_dir>
 Every HTML page: title, one H1, description, canonical (self, www, no trailing slash) unless noindex,
 GTM present twice when gtm_id is set (absent otherwise), JSON-LD parses with the expected types,
-internal links and #anchors resolve the way GitHub Pages serves them (/x -> x.html), images exist,
+internal links and #anchors resolve the way GitHub Pages serves them (/x -> x.html), images exist
+(src, every srcset candidate and og:image),
 tel: links match _config.yml, new-tab links carry noopener, no Hibu leftovers or template filler in
 the source, no em/en dashes, ellipsis characters, curly quotes or dollar amounts in visible text, FAQ-only
 towns not repeating service_area. Prints a page table."""
@@ -119,6 +120,11 @@ for url in sorted(pages):
         s = im.get('src', '')
         if 'alt' not in im: f.append('img without alt ' + s)
         if not s.startswith('http') and not os.path.exists(SITE + s): f.append('missing image ' + s)
+        for cand in (im.get('srcset') or '').split(','):
+            u = cand.strip().split(' ')[0]
+            if u and not u.startswith('http') and not os.path.exists(SITE + u): f.append('missing srcset image ' + u)
+    ogi = re.search(r'<meta property="og:image" content="(.*?)"', h)
+    if ogi and ogi.group(1).startswith(BASE) and not os.path.exists(SITE + ogi.group(1)[len(BASE):]): f.append('missing og:image ' + ogi.group(1))
     for bad in LEFTOVERS:
         if bad in h: f.append('leftover ' + bad)
     text = ' '.join(p.text)

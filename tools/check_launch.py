@@ -25,6 +25,12 @@ need(cfg.get('careers_form_url') or cfg.get('careers_email'), 'careers_form_url 
 m = load(REPO)
 ph = [e['repo'] for e in m['images'] if not os.path.exists(os.path.join(REPO, e['repo'])) or is_placeholder(os.path.join(REPO, e['repo']))]
 need(not ph, f'{len(ph)} photos still placeholders: run tools/images.py import with the Hibu downloads')
+# Home hero photo: where it came from and what allows its use are on record, and the images made from it are current
+import hero_art
+hero = hero_art.load(REPO)
+need(str(hero.get('source') or '').strip() and str(hero.get('license') or '').strip(),
+     '_data/home_hero.yml: source and license of the home hero photo (where it came from, and what allows the business to use it)')
+for problem in hero_art.problems(REPO): need(False, 'home hero photo: ' + problem)
 cname = os.path.join(REPO, 'CNAME')
 need(os.path.exists(cname) and open(cname).read().strip() == 'www.dogtrainingpinehurst.com',
      'CNAME: www.dogtrainingpinehurst.com (GitHub writes it when the custom domain is set at cutover)')

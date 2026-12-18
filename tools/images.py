@@ -6,6 +6,7 @@
                                          JPEG, max 1920 px wide, quality 82, metadata stripped
   images.py status <repo>                list which photos are real and which are still placeholders
 Every photo also gets an 800 px wide "-card" copy, used by cards, related links and phone-size heroes.
+Entries without a hibu file (the home hero) are not Hibu photos: urls and import skip them.
 Placeholders carry the JPEG comment MARKER; tools/check_launch.py fails while any remains."""
 import io, os, sys, yaml
 from PIL import Image, ImageDraw
@@ -21,9 +22,12 @@ def is_placeholder(path):
 def card_path(dst):
     return dst[:-4] + '-card.jpg'
 
-def save_card(im, dst):
+def card_bytes(im):
     c = im.resize((800, round(im.height * 800 / im.width)), Image.LANCZOS) if im.width > 800 else im
-    c.save(card_path(dst), 'JPEG', quality=80, optimize=True, progressive=True)
+    b = io.BytesIO(); c.save(b, 'JPEG', quality=80, optimize=True, progressive=True); return b.getvalue()
+
+def save_card(im, dst):
+    open(card_path(dst), 'wb').write(card_bytes(im))
 
 def placeholders(repo):
     m = load(repo); made = 0
@@ -43,12 +47,14 @@ def placeholders(repo):
 
 def urls(repo):
     m = load(repo)
-    for e in m['images']: print(m['base'] + e['hibu'])
+    for e in m['images']:
+        if e.get('hibu'): print(m['base'] + e['hibu'])
     print(m['video']['url'])
 
 def do_import(repo, src):
     m = load(repo); done, missing = 0, []
     for e in m['images']:
+        if not e.get('hibu'): continue   # not a Hibu photo (the home hero: _data/home_hero.yml)
         cand = os.path.join(src, e['hibu'])
         if not os.path.exists(cand): missing.append(e['hibu']); continue
         im = Image.open(cand)
