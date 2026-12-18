@@ -1,14 +1,76 @@
 ---
-layout: page
-title: "Thank You | Dog Training Elite of Sandhills"
-description: "Thank you for contacting Dog Training Elite of Sandhills. We will get back to you as soon as possible."
+layout: none
 permalink: /typ
-robots: "noindex, nofollow"
-h1: Thank You
 ---
-<!-- Pipedrive form after-submit redirect target, and the page view the Ads conversion will fire on
-     (through GTM). noindex and out of the sitemap so organic visitors can't inflate conversions.
-     Never add a gtag snippet here: GTM fires the conversion. -->
-<p>Thank you for contacting us. We will get back to you as soon as possible.</p>
-<p>Need us sooner? Call or text <a href="tel:{{ site.phone_tel }}">{{ site.phone_display }}</a>.</p>
-<p><a class="btn" href="/">Back to Home</a></p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% if site.gtm_id != "" %}
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','{{ site.gtm_id }}');</script>
+{% endif %}
+<title>Thank You | {{ site.business_name }}</title>
+<meta name="description" content="Thanks for reaching out to {{ site.business_name }}. Book your consult now.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/images/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v={{ site.time | date: "%Y%m%d%H%M%S" }}">
+<style>
+.typ-hero{padding:clamp(32px,5vw,72px) 0 clamp(24px,4vw,56px);text-align:center;background:var(--light)}
+.typ-hero h1{font-size:clamp(1.8rem,4vw,2.8rem);color:var(--blue);margin-bottom:.4em}
+.typ-hero p{font-size:clamp(1.05rem,1.5vw,1.3rem);font-weight:500;margin:0}
+.scheduler-section{padding:clamp(32px,5vw,72px) 0}
+.scheduler-section h2{text-align:center;color:var(--blue);margin-bottom:1.5rem}
+.scheduler-wrap{max-width:820px;margin:0 auto;background:var(--light);border-radius:10px;overflow:hidden}
+.scheduler-wrap iframe{display:block;width:100%;height:min(760px,80vh);border:0}
+.scheduler-note{text-align:center;font-size:.95rem;color:var(--muted);max-width:52ch;margin:1.5rem auto 0}
+</style>
+</head>
+<body>
+{% if site.gtm_id != "" %}
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ site.gtm_id }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+{% endif %}
+
+<header class="site-header">
+<div class="topbar wrap">
+<div class="topbar__info">
+<p class="topbar__region">Serving the<br><strong>{{ site.header_region }}</strong></p>
+</div>
+<a class="topbar__logo" href="/"><img src="/images/logo.svg" alt="{{ site.business_name }}" width="353" height="143"></a>
+<div class="topbar__cta">
+<a class="btn" href="#book">Book now</a>
+<p class="topbar__phone"><a href="tel:{{ site.phone_tel }}">{{ site.phone_display }}</a></p>
+</div>
+</div>
+</header>
+
+<main>
+<section class="typ-hero">
+<div class="wrap">
+<h1>Thank you — we'll be in touch!</h1>
+<p>Why wait? Pick a time that works for your family and book your free consult now.</p>
+</div>
+</section>
+
+<section class="scheduler-section" id="book">
+<div class="wrap">
+<h2>Book your free consultation:</h2>
+<div class="scheduler-wrap">
+<iframe src="{{ site.scheduler_url }}" title="Book your free consult with {{ site.business_name }}"></iframe>
+</div>
+<p class="scheduler-note">If the scheduler doesn't load, <a href="{{ site.scheduler_url }}" target="_blank" rel="noopener">open it in a new tab</a> or call <a href="tel:{{ site.phone_tel }}">{{ site.phone_display }}</a>.</p>
+</div>
+</section>
+</main>
+
+<footer class="footer">
+<div class="footer__in wrap">
+<p style="text-align:center;color:var(--muted);font-size:.9rem">&copy; {{ site.time | date: "%Y" }} {{ site.business_name }}. All rights reserved.</p>
+</div>
+</footer>
+
+</body>
+</html>
