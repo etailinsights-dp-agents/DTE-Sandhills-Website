@@ -6,10 +6,22 @@ layout: base
 <div class="wrap">
 <article class="prose">
 {{ content }}
-</article>
+{% if page.faqs %}<h2 class="faq__title">Frequently Asked Questions</h2>
+<div class="faq">
+{% for f in page.faqs %}<details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>
+{% endfor %}</div>
+{% endif %}</article>
 </div>
 </section>
-{% include callout.html %}
+{% assign revs = site.data.reviews | where: "pages", page.slug %}{% if revs.size > 0 %}<section class="section section--tight">
+<div class="wrap">
+<h2 class="center">What Our Clients Say</h2>
+<div class="quotes quotes--light">
+{% for r in revs limit:2 %}<blockquote class="quote"><span class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><p>"{{ r.quote }}"</p><cite>{{ r.name }}, Google review</cite></blockquote>
+{% endfor %}</div>
+</div>
+</section>
+{% endif %}{% include callout.html %}
 {% include related.html %}
 <script type="application/ld+json">
 {
@@ -23,3 +35,11 @@ layout: base
 "areaServed": [{% for t in site.service_area %}{"@type": "City", "name": {{ t | append: ", NC" | jsonify }}}{% unless forloop.last %}, {% endunless %}{% endfor %}]
 }
 </script>
+{% if page.faqs %}<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "FAQPage",
+"mainEntity": [{% for f in page.faqs %}{"@type": "Question", "name": {{ f.q | jsonify }}, "acceptedAnswer": {"@type": "Answer", "text": {{ f.a | jsonify }}}}{% unless forloop.last %}, {% endunless %}{% endfor %}]
+}
+</script>
+{% endif %}

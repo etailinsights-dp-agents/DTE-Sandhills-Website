@@ -1,14 +1,33 @@
 ---
 layout: service
 slug: separation-anxiety
-title: Separation Anxiety Dog Training | Pinehurst, NC
-description: Address your dog's separation anxiety with expert training. Learn more! Pinehurst, NC.
+title: "Separation Anxiety Training in Pinehurst, NC | DTE Sandhills"
+description: "Separation anxiety training in Pinehurst, Southern Pines and the Sandhills: help for howling, chewing and escape attempts when alone. Book a free assessment."
 permalink: /separation-anxiety
-h1: Separation Anxiety Dog Training
+h1: "Separation Anxiety Dog Training in Pinehurst, NC"
 related:
 - destructive-chewing-and-digging
 - excessive-barking
 - anxiety-and-aggression
+faqs:
+  - q: "How do I know it's separation anxiety and not boredom?"
+    a: >-
+      Separation anxiety happens when your dog is alone or about to be, often within minutes of you
+      leaving. Signs include howling, pacing, drooling, accidents and trying to escape. Boredom chewing
+      can happen any time. Recording your dog while you're out is a good way to tell the difference.
+  - q: "Will getting a second dog help?"
+    a: >-
+      Usually not. A dog with separation anxiety is most often anxious about being apart from you, not
+      about being alone, so another dog rarely solves it.
+  - q: "Should I crate my dog when I leave?"
+    a: >-
+      It depends on the dog. Some dogs settle well in a crate; others panic and can hurt themselves trying
+      to get out. We assess your dog before recommending a crate as part of the plan.
+  - q: "How long does separation anxiety training take?"
+    a: >-
+      Training builds your dog's comfort with being alone in small, gradual steps, so it takes patience.
+      Mild cases often improve with training alone. More severe cases take longer and sometimes benefit
+      from your veterinarian's involvement as well.
 ---
 ### Overcome Your Dog's Separation Anxiety Today
 

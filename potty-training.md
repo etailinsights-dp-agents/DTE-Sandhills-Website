@@ -1,14 +1,32 @@
 ---
 layout: service
 slug: potty-training
-title: Dog Potty Training | Pinehurst, NC
-description: Transform potty training challenges with expert help. Learn more! Pinehurst, NC.
+title: "Dog Potty Training in Pinehurst, NC | Dog Training Elite"
+description: "In-home potty training for puppies and adult dogs in Pinehurst, Southern Pines and the Sandhills: clear routines, fewer accidents. Book a free assessment."
 permalink: /potty-training
-h1: Dog Potty Training
+h1: "Dog Potty Training in Pinehurst, NC"
 related:
 - puppy-training
 - obedience-training
 - separation-anxiety
+faqs:
+  - q: "How long does potty training take?"
+    a: >-
+      It depends on your dog's age and how consistent the routine is. Young puppies need frequent trips
+      outside because they can't hold it for long. Adult dogs can learn too, often quickly once there's a
+      clear routine.
+  - q: "My house-trained dog is having accidents again. Why?"
+    a: >-
+      A sudden change should start with a visit to your veterinarian, because medical issues are a common
+      cause. Stress, a change in routine, marking and separation anxiety can also lead to accidents.
+  - q: "Should I use potty pads?"
+    a: >-
+      Pads can teach your dog that going inside is okay, which can slow outdoor training. If your
+      situation calls for them, your trainer will help you plan the switch to going outside.
+  - q: "Does crate training help with potty training?"
+    a: >-
+      Yes. Dogs avoid soiling where they sleep, so a properly sized crate supports a regular routine. The
+      crate should always be a comfortable place, never a punishment.
 ---
 ### Go From Accidents to Success Stories With Expert Potty Training
 

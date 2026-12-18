@@ -78,7 +78,7 @@ if (MODE === '--form') {
         await pg.screenshot({ path: `${SHOTS}/${p === '/' ? 'home' : p.slice(1)}-phone.png` });
         await pg.locator('#burger').click({ timeout: 3000 });
         ok(await pg.locator('#nav').isVisible(), `${p}: mobile menu does not open`);
-        await pg.locator('.nav__toggle', { hasText: 'Dog Training Services' }).click({ timeout: 3000 })
+        await pg.locator('.nav__toggle', { hasText: 'Training Programs' }).click({ timeout: 3000 })
           .catch(() => fails.push(`${p}: mobile submenu toggle not reachable`));
         ok(await pg.locator('.nav__sub').first().isVisible(), `${p}: mobile submenu does not open`);
       }
@@ -95,7 +95,7 @@ if (MODE === '--form') {
           ok(a.phone <= h, `${p}: hero phone button below the fold at 1280x800 (${Math.round(a.phone)})`);
         }
         await pg.screenshot({ path: `${SHOTS}/${p === '/' ? 'home' : p.slice(1)}-desktop.png` });
-        await pg.locator('.nav__toggle', { hasText: 'Dog Training Services' }).click({ timeout: 3000 })
+        await pg.locator('.nav__toggle', { hasText: 'Training Programs' }).click({ timeout: 3000 })
           .catch(() => fails.push(`${p}: desktop dropdown toggle not reachable`));
         ok(await pg.locator('.nav__sub').first().isVisible(), `${p}: desktop dropdown does not open on click`);
         await pg.keyboard.press('Escape');

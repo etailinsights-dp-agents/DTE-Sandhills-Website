@@ -1,14 +1,35 @@
 ---
 layout: service
 slug: staying-and-coming
-title: 'Dog Training: Staying & Coming | Pinehurst, NC'
-description: Teach your dog essential commands for safety & obedience. Learn more! Pinehurst, NC.
+title: "Dog Recall & Stay Training in Pinehurst, NC | DTE Sandhills"
+description: "Teach a reliable stay and recall with in-home training in Pinehurst, Southern Pines and the Sandhills, built for real-world distractions. Free assessment."
 permalink: /staying-and-coming
-h1: Staying and Coming Dog Training
+h1: "Stay and Recall Dog Training in Pinehurst, NC"
 related:
 - obedience-training
 - puppy-training
 - socialization
+faqs:
+  - q: "Why won't my dog come when I call?"
+    a: >-
+      Often because coming when called has meant the fun is over, like leaving the park or going into the
+      crate, or because something more interesting is competing for attention. We make coming to you
+      rewarding and practice it until it's a reflex, even around distractions.
+  - q: "Can my dog learn to stay and come off leash?"
+    a: >-
+      Off-leash reliability is built gradually: on leash first, then on a long line, then with more
+      distance and distractions. Practice off leash only in safe, enclosed areas and where leash rules
+      allow.
+  - q: "How long until my dog's recall is reliable?"
+    a: >-
+      It depends on your dog and on daily practice. A recall becomes reliable through many short,
+      successful repetitions, with distractions added slowly. Your trainer will show you how to practice
+      between sessions.
+  - q: "Should I call my dog for things it doesn't enjoy?"
+    a: >-
+      Try not to while you're building the recall. If coming when called leads to a bath, a nail trim or
+      the end of play, your dog learns to hesitate. Go and get your dog for those moments instead, and
+      save the recall cue for good things.
 ---
 ### Master Staying and Coming Commands for Your Dog
 

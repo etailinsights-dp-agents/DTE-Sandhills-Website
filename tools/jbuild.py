@@ -5,7 +5,7 @@ Usage: jbuild.py <repo_dir> <out_dir>
 Extended from the Wilmington toolkit (same output for the Wilmington repo, proved by a byte-for-byte
 rebuild). Covers exactly the Liquid these sites use:
   output  {{ x | filter: arg }}  filters: jsonify absolute_url escape default date date_to_xmlschema
-          where sort size first upcase downcase replace append prepend strip
+          where sort size first upcase downcase replace append prepend strip join
   tags    if / elsif / else / unless / for (with limit:N, forloop.*) / assign / include (with params)
   tests   == != contains > <, joined by `and` / `or`
   site    _config.yml + site.data (_data/*.yml) + site.posts + site.pages + site.time
@@ -61,7 +61,8 @@ def apply_filter(val, name, args, ctx):
         fmt = a[0].replace('%-d', str(val.day))
         return val.strftime(fmt)
     if name == 'date_to_xmlschema': return val.isoformat()
-    if name == 'where': return [x for x in (val or []) if x.get(a[0]) == a[1]]
+    if name == 'where':  # Jekyll: a list-valued property matches when it contains the value
+        return [x for x in (val or []) if x.get(a[0]) == a[1] or (isinstance(x.get(a[0]), list) and a[1] in x.get(a[0]))]
     if name == 'sort': return sorted(val or [], key=lambda x: x.get(a[0]) or '')
     if name == 'size': return len(val or [])
     if name == 'first': return (val or [None])[0]
@@ -71,6 +72,7 @@ def apply_filter(val, name, args, ctx):
     if name == 'append': return str(val if val is not None else '') + str(a[0])
     if name == 'prepend': return str(a[0]) + str(val if val is not None else '')
     if name == 'strip': return str(val).strip()
+    if name == 'join': return str(a[0]).join(str(x) for x in (val or []))
     raise ValueError('unsupported filter: ' + name)
 
 def evaluate(expr, ctx):

@@ -1,14 +1,37 @@
 ---
 layout: service
 slug: therapy-dog-training
-title: Therapy Dog Training | Pinehurst, NC
-description: Transform your dog into a certified therapy companion. Learn more! Pinehurst, NC.
+title: "Therapy Dog Training in Pinehurst, NC | Dog Training Elite"
+description: "Therapy dog training in Pinehurst, Southern Pines and the Sandhills: manners, socialization and certification prep for hospital and school visits. Call today."
 permalink: /therapy-dog-training
-h1: Therapy Dog Training
+h1: "Therapy Dog Training in Pinehurst, NC"
 related:
 - service-dog-training
 - socialization
 - obedience-training
+faqs:
+  - q: "What is the difference between a therapy dog and a service dog?"
+    a: >-
+      A therapy dog visits hospitals, nursing homes, schools and similar places to comfort many different
+      people. A service dog is trained to perform tasks for one person with a disability and can go into
+      public places with that person under the ADA. Therapy dogs don't have those public access rights, so
+      they visit only where they're invited.
+  - q: "Is my dog a good candidate for therapy work?"
+    a: >-
+      Good therapy dogs are friendly, calm and genuinely enjoy meeting strangers. They accept being
+      touched by many people and stay steady around unfamiliar noises, smells and equipment. Reliable
+      obedience comes first, so most dogs start after obedience training. We evaluate your dog at the free
+      in-home assessment.
+  - q: "How does therapy dog certification work?"
+    a: >-
+      We train the skills and manners a visit requires and prepare you and your dog for the evaluation.
+      Certification itself comes from a therapy dog organization, which tests and registers the team of
+      you and your dog. We'll help you choose an organization and get ready for its evaluation.
+  - q: "Where can a therapy dog visit?"
+    a: >-
+      Common settings include hospitals, nursing homes, schools, children's reading programs,
+      rehabilitation and physical therapy sessions, and community events. Each facility sets its own
+      rules, and many require registration with a recognized therapy dog organization.
 ---
 ### Transition Your Dog Into a Certified Therapy Companion
 
