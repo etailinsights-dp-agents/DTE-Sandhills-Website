@@ -98,6 +98,64 @@ a:hover{color:var(--blue-dark)}
    Montserrat's gap between the line box and its cap height at line-height 1.2), and the type is sized
    so a line as long as "DOG TRAINING IN THE" fits the text column at every width */
 @media (min-width:861px){.hero h1{font-size:min(4.3vw,3rem);margin-top:-.24em}}
+/* Home hero with a subject photo (.hero--art, switched on by art= on the hero include).
+   The dog sits between the headline and the form on wide screens and beside the claims on phones, and nothing is
+   drawn over its face (tools/browser_check.mjs holds that). The photo is used whole: it is placed once, its edges
+   fade into a backdrop made from its own edge columns (tools/hero_art.py), and a shade behind the text keeps
+   the words readable. Numbers about the photo come from _data/home_hero.yml as custom properties on the section:
+   --iw --ih its size; --hx --hy --hw the head's centre and width; --cl --cr --ct --cb the dog's edges (fractions).
+   Each layout sets: --headw the head's width on screen; --hl the head's left edge, measured from the left of the
+   text column; --cy the head's centre, measured down from the top of the claims; --s0 --s1 where the shade behind
+   the text starts and finishes fading, either side of --hl. Worked out from those: --pw --ph the photo's size on
+   screen, --at its top edge. --u is the width of .wrap's content: the wide layout is drawn for --u = 1120px and
+   scales with it, so the dog keeps its place between the text and the form at every width. */
+.hero--art{--u:calc(min(100vw,var(--max)) - 2*var(--gutter));--pw:calc(var(--headw)/var(--hw));--ph:calc(var(--pw)*var(--ih)/var(--iw));--at:calc(var(--cy) - var(--hy)*var(--ph));background:var(--base)}
+.hero--art::before{content:none}
+.hero--art .hero__text,.hero--art .hero__cta{position:relative}
+.hero--art .hero__text{text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.hero--art .hero__phone{text-shadow:none}
+.hero--art .hero__claims{max-width:calc(var(--hl) - var(--gap))}
+.hero__artbg,.hero__art,.hero--art .hero__text::after,.hero--art .hero__cta::after{position:absolute;z-index:-1;pointer-events:none}
+.hero__artbg,.hero__art{z-index:-2}
+/* backdrop: as wide as the screen, its rows level with the photo's (one photo height of sky above, 1.25 below) */
+.hero__artbg{left:calc((var(--u) - 100vw)/2);width:100vw;max-width:none;top:calc(var(--at) - var(--ph));height:calc(var(--ph)*3.25)}
+.hero__art{left:calc(var(--hl) + var(--headw)/2 - var(--hx)*var(--pw));top:var(--at);width:var(--pw);height:var(--ph);
+-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 calc(var(--cl)*100%),#000 calc(var(--cr)*100%),transparent 100%),linear-gradient(180deg,transparent 0,#000 calc(var(--ct)*100%),#000 calc(var(--cb)*100%),transparent 100%);
+mask-image:linear-gradient(90deg,transparent 0,#000 calc(var(--cl)*100%),#000 calc(var(--cr)*100%),transparent 100%),linear-gradient(180deg,transparent 0,#000 calc(var(--ct)*100%),#000 calc(var(--cb)*100%),transparent 100%);
+-webkit-mask-composite:source-in;mask-composite:intersect}
+.hero__art img{display:block;width:100%;height:100%}
+/* shade behind the text: full to the left, gone by the dog's face; drawn over the photo, under the words */
+.hero--art .hero__text::after{content:"";top:-3000px;bottom:-3000px;left:-100vw;right:-100vw;
+background:var(--topshade,none),linear-gradient(90deg,rgba(0,0,0,.66) 0,rgba(0,0,0,.6) calc(100vw + var(--hl) - var(--s0)),rgba(0,0,0,0) calc(100vw + var(--hl) + var(--s1)))}
+@media (min-width:861px){
+.hero--art{--headw:calc(var(--u)*.2054);--hl:calc(var(--u)*.4018);--cy:calc(var(--u)*.0179);--gap:calc(var(--u)*.058);--s0:calc(var(--u)*.0536);--s1:calc(var(--u)*.0357);
+--topshade:linear-gradient(180deg,rgba(8,34,66,.25) calc(3000px - var(--pt)),rgba(8,34,66,0) calc(3170px - var(--pt)));--pt:clamp(32px,3.75vw,56px)}
+.hero--art .hero__in{padding-top:var(--pt)}
+.hero--art h1{font-size:calc(var(--u)*.0343);max-width:calc(var(--u)*.402)}
+.hero--art .hero__sub{font-size:calc(var(--u)*.0197);max-width:calc(var(--u)*.402)}
+.hero--art .hero__claims{font-size:clamp(.95rem,calc(var(--u)*.0164),1.15rem)}
+.hero--art .hero__claims li{text-wrap:balance}
+}
+@media (max-width:860px){
+.hero--art{--headw:min(34vw,200px);--hl:calc(var(--u) - var(--headw));--cy:38%;--gap:14px;--s0:40px;--s1:24px}
+.hero--art .hero__claims li{line-height:1.35;margin:.3em 0}
+/* shade across the top for the headline, down to just above the dog's head; lighter on the left, where the
+   shade behind the text already is, so the two together are even from edge to edge */
+.hero--art .hero__cta::after{content:"";left:-100vw;right:-100vw;height:3000px;bottom:calc(100% - var(--cy) + (var(--hy) - var(--ct))*var(--ph) + 14px);
+--z:calc(100vw + var(--hl) - var(--s0));--zw:calc(var(--s0) + var(--s1));
+background:linear-gradient(90deg,rgba(0,0,0,.41) 0,rgba(0,0,0,.5) var(--z),rgba(0,0,0,.64) calc(var(--z) + var(--zw)*.25),rgba(0,0,0,.71) calc(var(--z) + var(--zw)*.5),rgba(0,0,0,.77) calc(var(--z) + var(--zw)*.75),rgba(0,0,0,.8) calc(var(--z) + var(--zw)));
+-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 50px);mask-image:linear-gradient(0deg,transparent 0,#000 50px)}
+}
+/* tablets: the head is taller than the claims beside it, so it sits lower and the line above the claims stops short of it */
+@media (min-width:601px) and (max-width:860px){
+.hero--art{--cy:46%}
+.hero--art .hero__sub{max-width:calc(var(--hl) - var(--s0))}
+}
+/* small phones: a slightly smaller head leaves the claims room to stay at two lines each */
+@media (max-width:380px){.hero--art{--headw:29.5vw}}
+/* very narrow phones: the claims wrap to more lines beside the dog, so the hero starts a little higher to keep
+   the phone button above the fold */
+@media (max-width:350px){.hero--art .hero__in{padding-top:22px}}
 
 .lead-form .fine{font-size:.78rem;line-height:1.5;color:var(--muted);margin:.75rem 0 0}
 .lead-form__pending{background:var(--light);border:2px dashed var(--blue);border-radius:8px;padding:18px;text-align:center}

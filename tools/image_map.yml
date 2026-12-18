@@ -3,9 +3,11 @@
 # "excessive_barking-hero" is the service dog photo, and so on).
 # Single source for tools/images.py (placeholders, download list, import). Hibu's only gallery file turned out
 # to be a gray "IMAGE PLACEHOLDER" graphic, so it is not imported; gallery photos come from Darren (_data/gallery.yml).
+# An entry without a hibu file is not a Hibu photo: the import and the download list leave it alone.
+# The home hero is one: its source, license and geometry are in _data/home_hero.yml (tools/hero_art.py).
 base: https://le-cdn.hibuwebsites.com/4bd0edfea85541a68959a479b2c282c8/dms3rep/multi/opt/
 images:
-  - {repo: images/home-hero.jpg, hibu: home-hero-1-ref247041-1920w.jpg}
+  - {repo: images/home-hero.jpg}
   - {repo: images/home-intro.jpg, hibu: DTE-136-1920w.jpg}
   - {repo: images/reviews-bg.jpg, hibu: dog-training-elite-of-sandhills-review-bg-1920w.jpg}
   - {repo: images/callout-icon.jpg, hibu: dog-training-elite-of-sandhills-call-out-icon-1920w.jpg}

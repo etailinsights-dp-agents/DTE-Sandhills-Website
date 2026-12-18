@@ -5,7 +5,10 @@
 //            fold; mobile menu and submenus open; desktop dropdowns open and Escape closes;
 //            hero phone button above the fold on a 393x659 phone and at 1280x800; at 1280x800 the hero
 //            headline's capital letters sit level with the top edge of the form card; old Hibu URLs
-//            redirect with the query string kept; unknown URLs get the 404 page. Writes phone and desktop
+//            redirect with the query string kept; unknown URLs get the 404 page. On a hero with a subject
+//            photo (.hero--art, the home page): the photo shows at every size, nothing is drawn over the
+//            dog's face, the face is on screen and above the fold, the headline is set in the heading font,
+//            and the phone button stays above the fold even on a 320x568 phone. Writes phone and desktop
 //            screenshots. The Pipedrive form is replaced by a stand-in as tall as the real one (the live
 //            form measured about 775px at desktop width), so the hero is laid out the way visitors see it.
 //   --form:  run against a build whose pipedrive_form_url is set; proves the attribution script hands
@@ -49,7 +52,7 @@ if (MODE === '--form') {
     .map(f => f === 'index.html' ? '/' : '/' + f.slice(0, -5))
     .filter(p => !['/request-call-back-form', '/hibu-video-splash', '/hibu-eng-menu'].includes(p)).sort();
   const heroPages = ['/', ...fs.readdirSync(SITE).filter(f => f.endsWith('.html')).map(f => '/' + f.slice(0, -5))
-    .filter(p => fs.readFileSync(path.join(SITE, p.slice(1) + '.html'), 'utf8').includes('class="hero"'))];
+    .filter(p => /class="hero[ "]/.test(fs.readFileSync(path.join(SITE, p.slice(1) + '.html'), 'utf8')))];
   for (const p of pages) {
     const row = { page: p };
     for (const [w, h, m] of [[393, 659, true], [320, 568, true], [1280, 800, false]]) {
@@ -68,6 +71,29 @@ if (MODE === '--form') {
         const rt = pg.locator('.site-header .rating'), bb = await rt.boundingBox().catch(() => null);
         ok(bb && bb.y >= 0 && bb.y + bb.height <= h && bb.x >= 0 && bb.x + bb.width <= w, `${p} ${w}: Google rating not visible above the fold`);
         ok(bb && (await rt.innerText()).replace(/\s+/g, ' ').includes(RATING), `${p} ${w}: Google rating does not read "${RATING}"`);
+      }
+      // Hero with a subject photo: the dog's face (the middle of its head, from _data/home_hero.yml) stays clear
+      const art = await pg.evaluate(() => { const sec = document.querySelector('.hero--art'); if (!sec) return null;
+        const r = sec.querySelector('.hero__art').getBoundingClientRect(), cs = getComputedStyle(sec), v = n => parseFloat(cs.getPropertyValue(n));
+        const phone = sec.querySelector('.hero__phone').getBoundingClientRect().bottom, h1 = sec.querySelector('h1');
+        const font = [getComputedStyle(h1).fontFamily, getComputedStyle(document.documentElement).getPropertyValue('--head')].map(x => x.replace(/["'\s]/g, ''));
+        if (!r.width) return { hidden: true, phone, font, over: [] };
+        const cx = r.left + v('--hx') * r.width, cy = r.top + v('--hy') * r.height, hw = v('--hw') * r.width;
+        const face = { l: cx - hw * .4, r: cx + hw * .4, t: cy - hw * .35, b: cy + hw * .35 };
+        const lines = e => { const g = document.createRange(); g.selectNodeContents(e); return [...g.getClientRects()].filter(x => x.width > 2); };
+        const boxes = [...sec.querySelectorAll('h1, .hero__sub, .hero__claims li')].flatMap(e => lines(e).map(x => [e.tagName.toLowerCase(), x]))
+          .concat([['phone button', sec.querySelector('.hero__phone').getBoundingClientRect()], ['form', sec.querySelector('.hero__form').getBoundingClientRect()]]);
+        return { face, phone, font, over: [...new Set(boxes.filter(([, x]) => x.left < face.r && face.l < x.right && x.top < face.b && face.t < x.bottom).map(([n]) => n))] }; });
+      if (art) {
+        ok(art.font[0] === art.font[1], `${p} ${w}: hero headline is set in ${art.font[0]}, not the heading font`);
+        if (w === 320) ok(art.phone <= h, `${p}: hero phone button below the fold on 320x568 (${Math.round(art.phone)})`);
+        ok(!art.hidden, `${p} ${w}: the hero photo is not shown`);
+        if (!art.hidden) {
+          ok(!art.over.length, `${p} ${w}: the dog's face is covered by the ${art.over.join(', ')}`);
+          ok(art.face.l >= 0 && art.face.r <= w, `${p} ${w}: the dog's face runs off the side of the screen`);
+          ok(art.face.b <= h, `${p} ${w}: the dog's face is below the fold (${Math.round(art.face.b)})`);
+          row['face_' + w] = art.over.length ? 'covered' : 'clear';
+        }
       }
       if (w === 393) {
         if (heroPages.includes(p)) {

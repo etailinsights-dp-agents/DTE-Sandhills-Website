@@ -19,7 +19,7 @@
 "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": {{ site.opens | jsonify }}, "closes": {{ site.closes | jsonify }}}],
 "foundingDate": {{ site.founding_year | jsonify }},
 "logo": "{{ "/images/icon.png" | absolute_url }}",
-"image": "{{ "/images/home-hero.jpg" | absolute_url }}",
+"image": "{{ site.data.home_hero.photo | absolute_url }}",
 "sameAs": [{{ site.facebook_url | jsonify }}, {{ site.instagram_url | jsonify }}],
 "areaServed": [{% for t in site.service_area %}{"@type": "City", "name": {{ t | append: ", NC" | jsonify }}}{% unless forloop.last %}, {% endunless %}{% endfor %}],
 "description": {{ site.data.about.text | jsonify }},
