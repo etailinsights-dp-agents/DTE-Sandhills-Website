@@ -78,8 +78,8 @@ payment_methods: [American Express, Cash, Check, Discover, MasterCard, Visa]
 # Launch settings. tools/check_launch.py fails while a required one is empty or false.
 # ---------------------------------------------------------------------------------------------
 # Required before launch
-staging: true            # noindex on every page while the site is reviewed at staging.dogtrainingpinehurst.com; false at cutover
-gtm_id: ""               # new GTM container (Darren's own, not Hibu's GTM-W487CGFD)
+staging: false
+gtm_id: "GTM-PQLK38PK"
 pipedrive_form_url: "https://webforms.pipedrive.com/f/cecettdj6XTtujHX2kNNX1cRnzb14GBVWfwvorTAA7DeAF9N9X9J3c0nPWvmRBE1gv"   # Pipedrive web form embed URL; after-submit redirect: https://www.dogtrainingpinehurst.com/typ
 privacy_url: "/privacy-policy"   # the footer and SMS consent link here (privacy-policy.html, with texting terms)
 phone_confirmed: true   # set true once Darren confirms which number the site shows at launch
